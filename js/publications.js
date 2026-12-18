@@ -42,7 +42,7 @@
     const isFileProtocol = window.location.protocol === 'file:';
     if (!isFileProtocol) {
       try {
-        const res = await fetch('/.netlify/functions/publications', { cache: 'default' });
+        const res = await fetch('/.netlify/functions/publications?v=2', { cache: 'default' });
         if (res.ok) {
           const data = await res.json();
           if (data && Array.isArray(data.papers) && data.papers.length > 0) {
@@ -239,8 +239,10 @@
   function renderPublicationsList(container, papers, mode) {
     if (!container) return;
     const q = searchQuery.trim().toLowerCase();
-    const filtered = papers.filter((p) => {
-      if (mode === 'featured' && !p.featured) return false;
+    const hasFeatured = papers.some((p) => Boolean(p.featured));
+    const sourcePapers = mode === 'featured' && !hasFeatured ? papers.slice(0, 7) : papers;
+    const filtered = sourcePapers.filter((p) => {
+      if (mode === 'featured' && hasFeatured && !p.featured) return false;
       if (mode === 'full') {
         if (activeTypeFilter !== 'all' && p.type !== activeTypeFilter) return false;
         if (activeYearFilter !== 'all' && String(p.year) !== activeYearFilter) return false;

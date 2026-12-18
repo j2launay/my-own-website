@@ -13,7 +13,7 @@
   skip_processing = false
 
 [build.processing.css]
-  bundle = true
+  bundle = false
   minify = true
 
 [[redirects]]

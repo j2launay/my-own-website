@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 contactForm.innerHTML = `
                     <div class="form-error">
                         <h3>Oops! Submission failed ❌</h3>
-                        <p>There was an issue sending your message. Please try emailing directly at: <a href="mailto:juliendelaunay35000@gmail.com">juliendelaunay35000@gmail.com</a></p>
+                        <p>There was an issue sending your message. Please try emailing directly at: <a href="mailto:jdelaunay.ai@gmail.com">jdelaunay.ai@gmail.com</a></p>
                     </div>
                 `;
             }

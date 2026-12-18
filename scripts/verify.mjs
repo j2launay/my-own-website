@@ -58,7 +58,18 @@ function checkFilesAndAssets() {
   const jev = JSON.parse(fs.readFileSync(path.join(root, 'data/jev-examples.json'), 'utf8'));
   assert.ok(Array.isArray(jev.models) && jev.models.length >= 3, 'Expected Jev models');
   assert.ok(Array.isArray(jev.examples) && jev.examples.length >= 12, 'Expected Jev examples');
-  console.log('PASS: Data JSON schemas, images, and markdown files verified');
+  assert.ok(fs.existsSync(path.join(root, 'images/system1_xai.png')), 'Missing images/system1_xai.png');
+
+  const css = fs.readFileSync(path.join(root, 'css/website.css'), 'utf8');
+  const opens = (css.match(/\{/g) || []).length;
+  const closes = (css.match(/\}/g) || []).length;
+  assert.equal(opens, closes, `Unbalanced braces in css/website.css: ${opens} vs ${closes}`);
+
+  for (const rel of ['index.html', 'website.js', 'netlify/functions/publications.mts']) {
+    const txt = fs.readFileSync(path.join(root, rel), 'utf8');
+    assert.equal(txt.includes('juliendelaunay35000'), false, `Old email still present in ${rel}`);
+  }
+  console.log('PASS: Data JSON schemas, images, CSS braces, and markdown files verified');
 }
 
 function checkAnalyticsCodecAndAuth() {
@@ -182,7 +193,8 @@ async function checkLocalHttpRoutes() {
       '/data/jev-examples.json',
       '/posts/system1-decision-models-xai.md',
       '/posts/apart-sprints-2026-ai-safety.md',
-      '/posts/clinical-llms-fhir-xai.md'
+      '/posts/clinical-llms-fhir-xai.md',
+      '/images/system1_xai.png'
     ];
     for (const r of routes) {
       const resp = await fetch(`http://127.0.0.1:${port}${r}`);

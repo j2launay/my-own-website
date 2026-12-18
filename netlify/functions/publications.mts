@@ -25,7 +25,7 @@ interface OpenAlexWork {
   abstract_inverted_index?: Record<string, number[]> | null;
 }
 
-const MAILTO = "juliendelaunay35000@gmail.com";
+const MAILTO = "jdelaunay.ai@gmail.com";
 
 export function reconstructAbstract(inv: Record<string, number[]> | null | undefined): string | null {
   if (!inv || typeof inv !== "object") return null;
@@ -59,7 +59,10 @@ async function fetchJsonWithTimeout(url: string, timeoutMs: number): Promise<any
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: "application/json" }
+      headers: {
+        Accept: "application/json",
+        "User-Agent": `JulienDelaunayWebsite/2.0 (mailto:${MAILTO})`
+      }
     });
     if (!res.ok) return null;
     return await res.json();
@@ -82,7 +85,7 @@ export async function enrichPublications(
 
   if (openalexIds.length > 0) {
     const batchUrl = `https://api.openalex.org/works?filter=openalex:${openalexIds.join("|")}&per-page=50&select=id,cited_by_count,abstract_inverted_index&mailto=${MAILTO}`;
-    const batchData = await fetchJsonWithTimeout(batchUrl, 4500);
+    const batchData = await fetchJsonWithTimeout(batchUrl, 6500);
     if (batchData && Array.isArray(batchData.results)) {
       for (const work of batchData.results as OpenAlexWork[]) {
         const shortId = work.id?.replace("https://openalex.org/", "");
@@ -99,7 +102,7 @@ export async function enrichPublications(
         missingIds.map((id) =>
           fetchJsonWithTimeout(
             `https://api.openalex.org/works/${id}?select=id,cited_by_count,abstract_inverted_index&mailto=${MAILTO}`,
-            3000
+            4000
           )
         )
       );
