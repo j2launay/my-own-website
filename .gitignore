@@ -10,5 +10,8 @@ inria_logo.jpg
 inria_logo.png
 
 Academic_CV/*
-# Local Netlify folder
-.netlify
+# Local Netlify & Node
+.netlify/
+node_modules/
+.env
+*.log

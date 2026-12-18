@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "system1-decision-models-xai",
+    "date": "2026-11-24",
+    "readingTimeMin": 5,
+    "tags": ["XAI", "System 1", "AI Safety"],
+    "file": "posts/system1-decision-models-xai.md",
+    "title": {
+      "en": "Auditing System-1 Decision Models: Confidence, Interference, and S1-SHAP",
+      "fr": "Auditer les modèles de décision Système 1 : confiance, interférence et S1-SHAP",
+      "es": "Auditar modelos de decisión Sistema 1: confianza, interferencia y S1-SHAP"
+    },
+    "excerpt": {
+      "en": "Takeaways from our arXiv:2611.12521 audit and my AI x Safety Barcelona talk on Jev-style single-pass decision models, runtime confidence semantics, and logit-space Shapley attributions.",
+      "fr": "Retours sur notre audit arXiv:2611.12521 et ma présentation à AI x Safety Barcelone sur les modèles de décision Jev en un seul passage, la sémantique de confiance et S1-SHAP.",
+      "es": "Conclusiones de nuestra auditoría arXiv:2611.12521 y mi charla en AI x Safety Barcelona sobre modelos de decisión estilo Jev, semántica de confianza y S1-SHAP."
+    },
+    "relatedLinks": [
+      { "label": "arXiv:2611.12521", "url": "https://arxiv.org/abs/2611.12521" },
+      { "label": "Interactive XAI Demo", "url": "demo.html" },
+      { "label": "GitHub Repo", "url": "https://github.com/j2launay/jev-decision-models-xai" }
+    ]
+  },
+  {
+    "slug": "apart-sprints-2026-ai-safety",
+    "date": "2026-12-15",
+    "readingTimeMin": 6,
+    "tags": ["Hackathons", "AI Safety", "Mechanistic Interpretability", "Agents"],
+    "file": "posts/apart-sprints-2026-ai-safety.md",
+    "title": {
+      "en": "Two Apart Research Sprints: Mechanistic Epistemics and Agent Steering Attribution",
+      "fr": "Deux sprints Apart Research : épistémique mécaniste et attribution de contrôle d'agent",
+      "es": "Dos sprints de Apart Research: epistemología mecanística y atribución de control de agentes"
+    },
+    "excerpt": {
+      "en": "Results from system1-mechanistic-epistemics (sparse bottlenecks and shortcut surgery on System 1 models) and fluffy-ginger-risk (planted surprises for detecting live human steering of agents).",
+      "fr": "Résultats de system1-mechanistic-epistemics (goulots clairsemés et chirurgie de raccourcis sans réentraînement) et fluffy-ginger-risk (surprises injectées pour détecter le pilotage humain en direct).",
+      "es": "Resultados de system1-mechanistic-epistemics (cuellos de botella dispersos y cirugía de atajos) y fluffy-ginger-risk (sorpresas para detectar control humano en vivo sobre agentes)."
+    },
+    "relatedLinks": [
+      { "label": "AI x Epistemics Repo", "url": "https://github.com/j2launay/system1-mechanistic-epistemics" },
+      { "label": "Agent Attribution Repo", "url": "https://github.com/Hacxmr/fluffy-ginger-risk" },
+      { "label": "AI x Epistemics Sprint", "url": "https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15" },
+      { "label": "Agent Attribution Sprint", "url": "https://apartresearch.com/sprints/agent-attribution-2026" }
+    ]
+  },
+  {
+    "slug": "clinical-llms-fhir-xai",
+    "date": "2025-04-10",
+    "readingTimeMin": 4,
+    "tags": ["Medical AI", "FHIR", "HCI"],
+    "file": "posts/clinical-llms-fhir-xai.md",
+    "title": {
+      "en": "Bridging Clinical LLMs, FHIR Interoperability, and Human-Centered Explanations",
+      "fr": "Relier les LLM cliniques, l'interopérabilité FHIR et l'explicabilité centrée sur l'humain",
+      "es": "Unir los LLM clínicos, la interoperabilidad FHIR y la explicabilidad centrada en el usuario"
+    },
+    "excerpt": {
+      "en": "Lessons from deploying structured clinical extraction pipelines at Top Doctors alongside empirical user studies on explanation comprehension and confidence.",
+      "fr": "Leçons tirées du déploiement de pipelines cliniques FHIR chez Top Doctors et de nos études utilisateurs sur la compréhension et la confiance.",
+      "es": "Lecciones de desplegar pipelines clínicos FHIR en Top Doctors junto a estudios con usuarios sobre comprensión y confianza."
+    },
+    "relatedLinks": [
+      { "label": "FHIR Paper (MDPI)", "url": "https://www.mdpi.com/2076-3417/15/6/3379" },
+      { "label": "CSCW 2025 Paper", "url": "https://dl.acm.org/doi/10.1145/3711011" }
+    ]
+  }
+]

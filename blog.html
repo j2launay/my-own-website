@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Research Notes &amp; Blog | Julien Delaunay</title>
+	<meta name="description" content="Research notes and essays on Explainable AI, System-1 decision models, AI Safety, and clinical NLP by Julien Delaunay.">
+	<link rel="icon" href="images/me.jpeg" type="image/jpeg">
+	<link rel="stylesheet" href="css/website.css">
+	<script>
+		(function () {
+			const saved = localStorage.getItem('theme');
+			if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+				document.documentElement.classList.add('dark-mode');
+			}
+		})();
+	</script>
+</head>
+
+<body>
+	<nav class="top-navbar" aria-label="Primary navigation">
+		<div class="nav-inner">
+			<a href="index.html" class="nav-brand">Julien Delaunay</a>
+			<div class="nav-links">
+				<a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+				<a href="publications.html" class="nav-link" data-i18n="nav.publications">Publications</a>
+				<a href="demo.html" class="nav-link" data-i18n="nav.demo">XAI Demo</a>
+				<a href="blog.html" class="nav-link active" data-i18n="nav.blog">Notes</a>
+				<a href="index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+			</div>
+			<div class="nav-controls">
+				<div class="lang-switcher" role="group" aria-label="Language">
+					<button type="button" class="lang-btn" data-lang="en">EN</button>
+					<button type="button" class="lang-btn" data-lang="fr">FR</button>
+					<button type="button" class="lang-btn" data-lang="es">ES</button>
+				</div>
+				<button id="theme-toggle" class="theme-toggle-inline" aria-label="Toggle dark/light mode">
+					<span class="theme-icon">🌙</span>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<main class="page-shell">
+		<section id="blog-index-view">
+			<div class="presentation" style="margin-bottom: 1.75rem;">
+				<h1 data-i18n="blog.title" style="margin-top: 0;">Research Notes &amp; Blog</h1>
+				<p data-i18n="blog.subtitle" style="color: var(--text-muted); margin-bottom: 1.5rem;">
+					Short technical notes summarizing recent papers, AI Safety hackathons, talks, and lessons from applied NLP systems.
+				</p>
+				<div class="blog-toolbar">
+					<div id="blog-tag-filters" class="publication-filters" style="margin-bottom: 0; text-align: left;"></div>
+					<input type="search" id="blog-search-input" class="pub-search-input" data-i18n-placeholder="blog.search_placeholder" placeholder="Search notes...">
+				</div>
+			</div>
+
+			<div id="blog-posts-list" class="blog-grid">
+				<p class="loading-text" data-i18n="blog.loading">Loading notes...</p>
+			</div>
+		</section>
+
+		<article id="blog-article-view" class="presentation blog-article-card" hidden>
+			<div class="blog-article-nav">
+				<a href="blog.html" id="blog-back-link" class="pub-action-btn" data-i18n="blog.back">← All Notes</a>
+				<button type="button" id="blog-copy-link" class="pub-action-btn" data-i18n="blog.copy_link">Copy Link</button>
+			</div>
+			<div id="blog-article-meta" class="blog-meta-row"></div>
+			<div id="blog-article-links" class="pub-actions" style="margin-bottom: 1.5rem;"></div>
+			<div id="blog-article-body" class="blog-prose"></div>
+		</article>
+	</main>
+
+	<footer class="copy-llm-container">
+		<p style="opacity: 0.7;" data-i18n="footer.copy">&copy; 2026 Julien Delaunay. Built with passion &amp; AI.</p>
+	</footer>
+
+	<script src="js/i18n.js"></script>
+	<script src="website.js"></script>
+	<script src="js/blog.js"></script>
+	<script src="js/analytics.js"></script>
+</body>
+
+</html>

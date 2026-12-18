@@ -1,0 +1,13 @@
+{
+  "name": "julien-delaunay-website",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:functions": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.14",
+    "@netlify/functions": "^7.1.0"
+  }
+}

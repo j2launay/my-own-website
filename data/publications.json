@@ -1,0 +1,382 @@
+[
+  {
+    "id": "jev-xai-2026",
+    "title": "Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" }
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint arXiv:2611.12521",
+    "venueShort": "arXiv:2611.12521",
+    "type": "preprint",
+    "featured": true,
+    "image": null,
+    "doi": "10.66977/xsci.2611.001v",
+    "openalexId": "W7225754995",
+    "fallbackCitations": 2,
+    "abstract": "\"System 1\" decision models (pioneered by TypeSafe AI's Jev) replace autoregressive text generation with a single forward pass returning typed probability distributions over declared schemas (Choice, Score, Noul). While deployed for low-latency routing and automated triage, their statistical calibration and post-hoc explainability remain uncharacterized. We introduce an open, deterministic audit benchmark evaluating System 1 decision models across calibration under label-preserving perturbations, cross-question interference, and post-hoc attribution faithfulness across e-SNLI, HANS, synthetic clinical triage, Tensor Trust prompt-injection defense, and a planted logic-gate suite, showing how single-pass inference makes 512-coalition XAI interactive while logit-link KernelSHAP (S1-SHAP) mitigates softmax saturation on disjunctive OR gates.",
+    "bibtex": "@article{delaunay2026confidence,\n  title   = {Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models},\n  author  = {Delaunay, Julien},\n  journal = {arXiv preprint arXiv:2611.12521},\n  year    = {2026},\n  url     = {https://arxiv.org/abs/2611.12521}\n}",
+    "links": [
+      { "label": "arXiv", "url": "https://arxiv.org/abs/2611.12521", "kind": "paper" },
+      { "label": "Interactive Demo", "url": "demo.html", "kind": "demo" },
+      { "label": "Code", "url": "https://github.com/j2launay/jev-decision-models-xai", "kind": "code" }
+    ]
+  },
+  {
+    "id": "clinical-doc-2026",
+    "title": "A Modular Evaluation of AI-Assisted Clinical Documentation",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Maissaa Sarkis" },
+      { "name": "Jordi Solé-Casals" },
+      { "name": "Jordi Cusido", "url": "https://www.researchgate.net/profile/Jordi-Cusido" }
+    ],
+    "year": 2026,
+    "venue": "Applied Sciences (MDPI), 16(14), 6961",
+    "venueShort": "Applied Sciences MDPI",
+    "type": "journal",
+    "featured": true,
+    "image": "images/tdlistener.png",
+    "doi": "10.3390/app16146961",
+    "openalexId": "W7167918475",
+    "fallbackCitations": 1,
+    "abstract": "Clinical documentation in Electronic Health Records (EHRs) remains a substantial source of administrative burden for clinicians. In this study, we evaluate a modular AI-assisted clinical documentation pipeline using two complementary approaches: (1) a controlled benchmark based on multilingual synthetic clinical dialogues, and (2) an observational analysis of real-world usage traces from routine deployments. The benchmark enables systematic comparison of ASR–LLM configurations under fully controlled conditions, using metrics for transcription accuracy (Word Error Rate and Medical WER), report-generation quality, and modeled processing cost. Within this benchmark setting, Voxtral showed the strongest ASR performance among the evaluated models, while GPT-4o and Gemini 1.5 Pro showed the strongest report-generation performance under the automated evaluation used in this study. The real-world trace analysis should be interpreted as descriptive evidence of operational use, not as prospective clinical validation or as a direct evaluation of any single benchmarked configuration. Taken together, the results support the use of this pipeline as a human-supervised draft-generation tool that still requires clinician review, local workflow evaluation, and prospective clinical validation before broader deployment.",
+    "bibtex": "@article{delaunay2026modular,\n  title     = {A Modular Evaluation of AI-Assisted Clinical Documentation},\n  author    = {Delaunay, Julien and Sarkis, Maissaa and Sol{\\'e}-Casals, Jordi and Cusido, Jordi},\n  journal   = {Applied Sciences},\n  volume    = {16},\n  number    = {14},\n  pages     = {6961},\n  year      = {2026},\n  publisher = {MDPI},\n  doi       = {10.3390/app16146961},\n  url       = {https://www.mdpi.com/2076-3417/16/14/6961}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://www.mdpi.com/2076-3417/16/14/6961", "kind": "paper" },
+      { "label": "Voice AI Talk (YouTube)", "url": "https://www.youtube.com/watch?v=GR1Cys-MU04&list=PLb0Bfz7LlsPOwsBmKJwl0LWZoWYy8d0Et", "kind": "video" }
+    ]
+  },
+  {
+    "id": "cscw-2025",
+    "title": "Impact of Explanation Techniques and Representations on Users' Comprehension and Confidence in Explainable AI",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Luis Galárraga", "url": "http://luisgalarraga.de/" },
+      { "name": "Christine Largouët", "url": "http://people.irisa.fr/Christine.Largouet/" },
+      { "name": "Niels van Berkel", "url": "https://www.nielsvanberkel.com/" }
+    ],
+    "year": 2025,
+    "venue": "Proceedings of the ACM on Human-Computer Interaction (CSCW 2025)",
+    "venueShort": "CSCW 2025",
+    "type": "conference",
+    "featured": true,
+    "image": "images/user studies.png",
+    "doi": "10.1145/3711011",
+    "openalexId": "W4410061407",
+    "fallbackCitations": 14,
+    "abstract": "Local explainability, an important sub-field of eXplainable AI, focuses on describing the decisions of AI models for individual use cases by providing the underlying relationships between a model's inputs and outputs. While the machine learning community has made substantial progress in improving explanation accuracy and completeness, these explanations are rarely evaluated by the final users. In this paper, we evaluate the impact of various explanation and representation techniques on users' comprehension and confidence. Through a user study on two different domains, we assessed three commonly used local explanation techniques—feature-attribution, rule-based, and counterfactual—and explored how their visual representation—graphical or text-based—influences users' comprehension and trust. Our results show that the choice of explanation technique primarily affects user comprehension, whereas the graphical representation impacts user confidence.",
+    "bibtex": "@article{delaunay2025impact,\n  title   = {Impact of Explanation Techniques and Representations on Users' Comprehension and Confidence in Explainable AI},\n  author  = {Delaunay, Julien and Gal{\\'a}rraga, Luis and Largou{\\\"e}t, Christine and van Berkel, Niels},\n  journal = {Proceedings of the ACM on Human-Computer Interaction},\n  volume  = {9},\n  number  = {2},\n  pages   = {1--26},\n  year    = {2025},\n  doi     = {10.1145/3711011}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://dl.acm.org/doi/10.1145/3711011", "kind": "paper" }
+    ]
+  },
+  {
+    "id": "ailuminate-2025",
+    "title": "AILuminate: Introducing v1.0 of the AI Risk and Reliability Benchmark from MLCommons",
+    "authors": [
+      { "name": "MLCommons Safety Working Group" },
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" }
+    ],
+    "year": 2025,
+    "venue": "arXiv preprint arXiv:2503.05731",
+    "venueShort": "arXiv:2503.05731",
+    "type": "preprint",
+    "featured": true,
+    "image": "images/AIluminate.PNG",
+    "doi": "10.48550/arxiv.2503.05731",
+    "openalexId": "W6910605624",
+    "fallbackCitations": 85,
+    "abstract": "The rapid advancement and deployment of AI systems have created an urgent need for standard safety-evaluation frameworks. This paper introduces AILuminate v1.0, the first comprehensive industry-standard benchmark for assessing AI-product risk and reliability. Its development employed an open process that included participants from multiple fields. The benchmark evaluates an AI system's resistance to prompts designed to elicit dangerous, illegal, or undesirable behavior across 12 hazard categories, employing a five-tier grading scale (Poor to Excellent) and an entropy-based system-response evaluation.",
+    "bibtex": "@article{mlcommons2025ailuminate,\n  title   = {AILuminate: Introducing v1.0 of the AI Risk and Reliability Benchmark from MLCommons},\n  author  = {MLCommons and Delaunay, Julien},\n  journal = {arXiv preprint arXiv:2503.05731},\n  year    = {2025},\n  url     = {https://arxiv.org/abs/2503.05731}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://arxiv.org/abs/2503.05731", "kind": "paper" }
+    ]
+  },
+  {
+    "id": "fhir-llm-2025",
+    "title": "Evaluating the Effectiveness of Large Language Models in Converting Clinical Data to FHIR Format",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Daniel Girbes" },
+      { "name": "Jordi Cusido", "url": "https://www.researchgate.net/profile/Jordi-Cusido" }
+    ],
+    "year": 2025,
+    "venue": "Applied Sciences (MDPI), 15(6), 3379",
+    "venueShort": "Applied Sciences MDPI",
+    "type": "journal",
+    "featured": true,
+    "image": "images/globalehr.png",
+    "doi": "10.3390/app15063379",
+    "openalexId": "W4408651703",
+    "fallbackCitations": 13,
+    "abstract": "The conversion of unstructured clinical data into structured formats, such as Fast Healthcare Interoperability Resources (FHIR), is a critical challenge in healthcare informatics. This study explores the potential of large language models (LLMs) to automate this conversion process, aiming to enhance data interoperability and improve healthcare outcomes. The effectiveness of various LLMs in converting clinical reports into FHIR bundles was evaluated using different prompting techniques, including iterative correction and example-based prompting. The findings demonstrate the critical role of prompt engineering, with the two-step approach shown to significantly improve accuracy and completeness across mammography and dermatological reports from two clinics.",
+    "bibtex": "@article{delaunay2025fhir,\n  title   = {Evaluating the Effectiveness of Large Language Models in Converting Clinical Data to FHIR Format},\n  author  = {Delaunay, Julien and Girbes, Daniel and Cusido, Jordi},\n  journal = {Applied Sciences},\n  volume  = {15},\n  number  = {6},\n  pages   = {3379},\n  year    = {2025},\n  publisher = {MDPI},\n  doi     = {10.3390/app15063379}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://www.mdpi.com/2076-3417/15/6/3379", "kind": "paper" }
+    ]
+  },
+  {
+    "id": "cardiology-llm-2024",
+    "title": "Evaluating the Performance of Large Language Models in Predicting Diagnostics for Spanish Clinical Cases in Cardiology",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Jordi Cusido", "url": "https://www.researchgate.net/profile/Jordi-Cusido" }
+    ],
+    "year": 2024,
+    "venue": "Applied Sciences (MDPI), 15(1), 61",
+    "venueShort": "Applied Sciences MDPI",
+    "type": "journal",
+    "featured": true,
+    "image": "images/predict_diagnostic.png",
+    "doi": "10.3390/app15010061",
+    "openalexId": "W4405782128",
+    "fallbackCitations": 8,
+    "abstract": "This study explores the potential of large language models (LLMs) in predicting medical diagnoses from Spanish-language clinical case descriptions, offering an alternative to traditional machine learning and deep learning techniques. We investigate the capacities of several state-of-the-art LLMs in predicting medical diagnoses based on Spanish textual descriptions of clinical cases, measuring the impact of prompt techniques and temperatures on diagnosis quality. Low temperatures and specific prompt techniques, such as zero-shot and Retrieval-Augmented Generation (RAG), tended to yield clearer and more accurate diagnoses.",
+    "bibtex": "@article{delaunay2024cardiology,\n  title   = {Evaluating the Performance of Large Language Models in Predicting Diagnostics for Spanish Clinical Cases in Cardiology},\n  author  = {Delaunay, Julien and Cusido, Jordi},\n  journal = {Applied Sciences},\n  volume  = {15},\n  number  = {1},\n  pages   = {61},\n  year    = {2024},\n  publisher = {MDPI},\n  doi     = {10.3390/app15010061}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://www.mdpi.com/2076-3417/15/1/61", "kind": "paper" }
+    ]
+  },
+  {
+    "id": "ebbwbb-2024",
+    "title": "Does It Make Sense to Explain a Black Box With Another Black Box?",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Luis Galárraga", "url": "http://luisgalarraga.de/" },
+      { "name": "Christine Largouët", "url": "http://people.irisa.fr/Christine.Largouet/" }
+    ],
+    "year": 2024,
+    "venue": "Revue TAL (64-3) · Explicabilité des modèles de TAL",
+    "venueShort": "Revue TAL 2024",
+    "type": "journal",
+    "featured": true,
+    "image": "images/Growing_Language.png",
+    "doi": "10.48550/arxiv.2404.14943",
+    "openalexId": "W4395443586",
+    "fallbackCitations": 2,
+    "abstract": "Although counterfactual explanations are a popular approach to explain ML black-box classifiers, they are less widespread in NLP. Most methods find those explanations by iteratively perturbing the target document until it is classified differently by the black box. We identify two main families of counterfactual explanation methods in the literature: transparent methods that perturb the target by adding, removing, or replacing words, and opaque approaches that project the target document into a latent, non-interpretable space where the perturbation is carried out subsequently. This article offers a comparative study on three classical NLP tasks showing that opaque approaches can be overkill since they add complexity without significant performance gains.",
+    "bibtex": "@article{delaunay2024ebbwbb,\n  title   = {Does It Make Sense to Explain a Black Box With Another Black Box?},\n  author  = {Delaunay, Julien and Gal{\\'a}rraga, Luis and Largou{\\\"e}t, Christine},\n  journal = {Traitement Automatique des Langues (TAL)},\n  volume  = {64},\n  number  = {3},\n  year    = {2024},\n  url     = {https://arxiv.org/abs/2404.14943}\n}",
+    "links": [
+      { "label": "English Version", "url": "https://arxiv.org/abs/2404.14943", "kind": "paper" },
+      { "label": "Code", "url": "https://github.com/j2launay/ebbwbb", "kind": "code" }
+    ]
+  },
+  {
+    "id": "phd-thesis-2023",
+    "title": "Explainability for Machine Learning Models: From Data Adaptability to User Perception",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" }
+    ],
+    "year": 2023,
+    "venue": "PhD Thesis, Inria Rennes — Université de Rennes",
+    "venueShort": "PhD Thesis (Inria)",
+    "type": "thesis",
+    "featured": true,
+    "image": "images/Thesis plan 2.png",
+    "doi": null,
+    "openalexId": "W4391949092",
+    "fallbackCitations": 1,
+    "abstract": "This thesis explores the generation of local explanations for already deployed machine learning models, aiming to identify optimal conditions for producing meaningful explanations considering both data and user requirements. The first part enhances a widely used rule-based explanation method, introduces Adapted Post-hoc Explanations (APE) for evaluating when linear surrogates are suitable, and compares transparent vs. opaque counterfactual explanation methods in NLP. The second part focuses on user experiments to assess the impact of three explanation methods and two visual representations on user comprehension and trust.",
+    "bibtex": "@phdthesis{delaunay2023explainability,\n  title  = {Explainability for Machine Learning Models: From Data Adaptability to User Perception},\n  author = {Delaunay, Julien},\n  school = {Universit{\\'e} de Rennes / Inria Rennes},\n  year   = {2023},\n  url    = {https://theses.hal.science/tel-04462990v1/document}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://theses.hal.science/tel-04462990v1/document", "kind": "paper" },
+      { "label": "Presentation", "url": "soutenance.pdf", "kind": "slides" }
+    ]
+  },
+  {
+    "id": "therapy-2023",
+    "title": "\"Honey, Tell Me What's Wrong\", Global Explainability of NLP Models through Cooperative Generation",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Antoine Chaffin", "url": "https://antoine.chaffin.fr/" }
+    ],
+    "year": 2023,
+    "venue": "TALN / BlackboxNLP Workshop (EMNLP 2023)",
+    "venueShort": "TALN / BlackboxNLP 2023",
+    "type": "conference",
+    "featured": false,
+    "image": "images/therapy.png",
+    "doi": "10.18653/v1/2023.blackboxnlp-1.6",
+    "openalexId": "W4389518417",
+    "fallbackCitations": 2,
+    "abstract": "Model-agnostic explanation algorithms typically rely on initial datasets and only provide local explanations for individual instances. We propose Therapy, a global and model-agnostic explanation method adapted to text that requires no input dataset. Therapy generates texts following the distribution learned by a classifier through cooperative generation, offering a global overview of model behavior even when training or evaluation data is unavailable due to confidentiality.",
+    "bibtex": "@inproceedings{delaunay2023therapy,\n  title     = {\"Honey, Tell Me What's Wrong\", Global Explainability of NLP Models through Cooperative Generation},\n  author    = {Delaunay, Julien and Chaffin, Antoine},\n  booktitle = {Proceedings of the 6th BlackboxNLP Workshop (EMNLP) / TALN},\n  year      = {2023},\n  doi       = {10.18653/v1/2023.blackboxnlp-1.6}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://coria-taln-2023.sciencesconf.org/461410/document", "kind": "paper" },
+      { "label": "Presentation", "url": "https://antoine.chaffin.fr/images/slides/Therapy_2023_Slides.pdf", "kind": "slides" },
+      { "label": "Code", "url": "https://github.com/NohTow/therapy", "kind": "code" }
+    ]
+  },
+  {
+    "id": "hcxai-2023",
+    "title": "Adaptation of AI Explanations to Users' Roles",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Luis Galárraga", "url": "http://luisgalarraga.de/" },
+      { "name": "Christine Largouët", "url": "http://people.irisa.fr/Christine.Largouet/" },
+      { "name": "Niels van Berkel", "url": "https://www.nielsvanberkel.com/" }
+    ],
+    "year": 2023,
+    "venue": "HCXAI Workshop @ ACM CHI 2023, Hamburg",
+    "venueShort": "HCXAI @ CHI 2023",
+    "type": "workshop",
+    "featured": false,
+    "image": "images/user studies.png",
+    "doi": null,
+    "openalexId": "W4390963266",
+    "fallbackCitations": 11,
+    "abstract": "Surrogate explanations approximate a complex model by training a simpler model over an interpretable space, spanning feature-attribution, example-based, and rule-based methods. Each surrogate approximates the complex model differently, which can impact how users interpret explanations across distinct roles such as domain experts and developers. In this paper, we outline a study design to assess the impact of these three surrogate techniques across different user roles.",
+    "bibtex": "@inproceedings{delaunay2023adaptation,\n  title     = {Adaptation of AI Explanations to Users' Roles},\n  author    = {Delaunay, Julien and Gal{\\'a}rraga, Luis and Largou{\\\"e}t, Christine and van Berkel, Niels},\n  booktitle = {Human-Centered Explainable AI (HCXAI) Workshop at CHI 2023},\n  year      = {2023}\n}",
+    "links": [
+      { "label": "Preprint", "url": "https://nielsvanberkel.com/files/publications/chi2023f.pdf", "kind": "paper" },
+      { "label": "Video", "url": "https://youtu.be/f8EswN2mW_g?t=1304", "kind": "video" }
+    ]
+  },
+  {
+    "id": "moral-llm-2023",
+    "title": "On Moral Manifestations in Large Language Models",
+    "authors": [
+      { "name": "Joel Wester", "url": "https://www.joelwester.com/" },
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Sander de Jong" },
+      { "name": "Niels van Berkel", "url": "https://www.nielsvanberkel.com/" }
+    ],
+    "year": 2023,
+    "venue": "Moral Agents Workshop @ ACM CHI 2023, Hamburg",
+    "venueShort": "CHI Workshop 2023",
+    "type": "workshop",
+    "featured": false,
+    "image": "images/chat_gpt.png",
+    "doi": null,
+    "openalexId": "W4412341138",
+    "fallbackCitations": 2,
+    "abstract": "Since OpenAI released ChatGPT, researchers, policy-makers, and laypersons have raised concerns regarding its false and incorrect statements, which are furthermore expressed in an overly confident manner. We describe why large language models should be understood as social agents manifesting morality due to their human-like language capabilities, and call attention to how engineers and designers can facilitate end-users' sense-making by increasing moral transparency.",
+    "bibtex": "@inproceedings{wester2023moral,\n  title     = {On Moral Manifestations in Large Language Models},\n  author    = {Wester, Joel and Delaunay, Julien and de Jong, Sander and van Berkel, Niels},\n  booktitle = {Moral Agents for Sustainable Transitions Workshop at CHI 2023},\n  year      = {2023}\n}",
+    "links": [
+      { "label": "Preprint", "url": "https://nielsvanberkel.com/files/publications/chi2023e.pdf", "kind": "paper" }
+    ]
+  },
+  {
+    "id": "slime-2022",
+    "title": "s-LIME: Reconciling Locality and Fidelity in Linear Explanations",
+    "authors": [
+      { "name": "Romaric Gaudel", "url": "https://sites.google.com/site/romaricgaudel/" },
+      { "name": "Luis Galárraga", "url": "http://luisgalarraga.de/" },
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Laurence Rozé" },
+      { "name": "Vaishnavi Bhargava" }
+    ],
+    "year": 2022,
+    "venue": "Intelligent Data Analysis (IDA 2022), Springer LNCS",
+    "venueShort": "IDA 2022",
+    "type": "conference",
+    "featured": false,
+    "image": "images/slime.png",
+    "doi": "10.1007/978-3-031-01333-1_9",
+    "openalexId": "W4226266346",
+    "fallbackCitations": 35,
+    "abstract": "Local post-hoc explanation methods such as LIME approximate complex black-box classifiers around a target instance using an interpretable linear surrogate. However, standard LIME suffers from a sensitivity-locality trade-off driven by its kernel bandwidth and sampling variance. We introduce s-LIME, which stabilizes linear feature-attribution explanations and reconciles local neighborhood fidelity with consistent attribution rankings.",
+    "bibtex": "@inproceedings{gaudel2022slime,\n  title     = {s-LIME: Reconciling Locality and Fidelity in Linear Explanations},\n  author    = {Gaudel, Romaric and Gal{\\'a}rraga, Luis and Delaunay, Julien and Roz{\\'e}, Laurence and Bhargava, Vaishnavi},\n  booktitle = {Advances in Intelligent Data Analysis XX (IDA)},\n  pages     = {102--114},\n  year      = {2022},\n  publisher = {Springer},\n  doi       = {10.1007/978-3-031-01333-1_9}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://link.springer.com/chapter/10.1007/978-3-031-01333-1_9", "kind": "paper" }
+    ]
+  },
+  {
+    "id": "ape-2022",
+    "title": "When Should We Use Linear Explanations?",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Luis Galárraga", "url": "http://luisgalarraga.de/" },
+      { "name": "Christine Largouët", "url": "http://people.irisa.fr/Christine.Largouet/" }
+    ],
+    "year": 2022,
+    "venue": "ACM International Conference on Information and Knowledge Management (CIKM 2022)",
+    "venueShort": "CIKM 2022",
+    "type": "conference",
+    "featured": false,
+    "image": "images/ape.png",
+    "doi": "10.1145/3511808.3557489",
+    "openalexId": "W4306317034",
+    "fallbackCitations": 13,
+    "abstract": "Among existing post-hoc explanation paradigms, local linear explanations are popular due to their simplicity and fidelity, yet linear surrogates are not always suitable to produce unambiguous and faithful explanations. This paper introduces Adapted Post-hoc Explanations (APE), a method that characterizes the decision boundary of a black-box classifier to identify when a linear model constitutes a reliable explanation while providing complementary counterfactual explanations.",
+    "bibtex": "@inproceedings{delaunay2022ape,\n  title     = {When Should We Use Linear Explanations?},\n  author    = {Delaunay, Julien and Gal{\\'a}rraga, Luis and Largou{\\\"e}t, Christine},\n  booktitle = {Proceedings of the 31st ACM International Conference on Information and Knowledge Management (CIKM)},\n  year      = {2022},\n  doi       = {10.1145/3511808.3557489}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://dl.acm.org/doi/abs/10.1145/3511808.3557489", "kind": "paper" },
+      { "label": "Code", "url": "https://github.com/j2launay/APE", "kind": "code" }
+    ]
+  },
+  {
+    "id": "bda-2021",
+    "title": "Mine Your Own Business: Mining Intuitive Referring Expressions from Professional Relations",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Luis Galárraga", "url": "http://luisgalarraga.de/" },
+      { "name": "Christine Largouët", "url": "http://people.irisa.fr/Christine.Largouet/" }
+    ],
+    "year": 2021,
+    "venue": "Conférence sur la Gestion de Données (BDA 2021)",
+    "venueShort": "BDA 2021",
+    "type": "conference",
+    "featured": false,
+    "image": "images/remi.png",
+    "doi": null,
+    "openalexId": null,
+    "fallbackCitations": 0,
+    "abstract": "We study the discovery of intuitive referring expressions in knowledge bases capturing professional and organizational relations, extending rule-mining heuristics so generated descriptions remain both concise and unambiguous for human readers.",
+    "bibtex": "@inproceedings{delaunay2021mine,\n  title     = {Mine Your Own Business: Mining Intuitive Referring Expressions from Professional Relations},\n  author    = {Delaunay, Julien and Gal{\\'a}rraga, Luis and Largou{\\\"e}t, Christine},\n  booktitle = {Actes de la Conf{\\'e}rence BDA},\n  year      = {2021},\n  url       = {https://hal.science/hal-03363013/}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://hal.science/hal-03363013/", "kind": "paper" }
+    ]
+  },
+  {
+    "id": "anchors-2020",
+    "title": "Improving Anchor-based Explanations",
+    "authors": [
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Luis Galárraga", "url": "http://luisgalarraga.de/" },
+      { "name": "Christine Largouët", "url": "http://people.irisa.fr/Christine.Largouet/" }
+    ],
+    "year": 2020,
+    "venue": "ACM International Conference on Information and Knowledge Management (CIKM 2020), Galway",
+    "venueShort": "CIKM 2020",
+    "type": "conference",
+    "featured": false,
+    "image": "images/improving anchor.png",
+    "doi": "10.1145/3340531.3417461",
+    "openalexId": "W3094117052",
+    "fallbackCitations": 26,
+    "abstract": "Rule-based explanations such as Anchors focus on local if-then rules applicable in the vicinity of a target instance, yet can suffer from overly specific rules and low fidelity. This work introduces two methods to mitigate these issues: careful discretization selection for numerical attributes in tabular datasets, and pertinent negatives for textual explanations.",
+    "bibtex": "@inproceedings{delaunay2020anchors,\n  title     = {Improving Anchor-based Explanations},\n  author    = {Delaunay, Julien and Gal{\\'a}rraga, Luis and Largou{\\\"e}t, Christine},\n  booktitle = {Proceedings of the 29th ACM International Conference on Information and Knowledge Management (CIKM)},\n  year      = {2020},\n  doi       = {10.1145/3340531.3417461}\n}",
+    "links": [
+      { "label": "Preprint", "url": "http://luisgalarraga.de/docs/cikm2020.pdf", "kind": "paper" },
+      { "label": "Video", "url": "https://dl.acm.org/doi/10.1145/3340531.3417461", "kind": "video" },
+      { "label": "Code", "url": "https://github.com/j2launay/anchors", "kind": "code" }
+    ]
+  },
+  {
+    "id": "remi-2020",
+    "title": "REMI: Mining Intuitive Referring Expressions",
+    "authors": [
+      { "name": "Luis Galárraga", "url": "http://luisgalarraga.de/publications/" },
+      { "name": "Julien Delaunay", "url": "https://julien-delaunay.netlify.app/" },
+      { "name": "Jean-Louis Dessalles", "url": "https://perso.telecom-paristech.fr/jld/" }
+    ],
+    "year": 2020,
+    "venue": "International Conference on Extending Database Technology (EDBT/ICDT 2020), Copenhagen",
+    "venueShort": "EDBT/ICDT 2020",
+    "type": "conference",
+    "featured": false,
+    "image": "images/remi.png",
+    "doi": "10.48550/arxiv.1911.01157",
+    "openalexId": "W3013629766",
+    "fallbackCitations": 2,
+    "abstract": "A referring expression (RE) is a description that identifies a set of instances unambiguously. Since multiple REs may exist for a given set of entities, it is common to focus on the most concise and informative ones. We present REMI, a system that mines intuitive referring expressions on large RDF knowledge bases orders of magnitude faster than inductive logic programming baselines.",
+    "bibtex": "@inproceedings{galarraga2020remi,\n  title     = {REMI: Mining Intuitive Referring Expressions},\n  author    = {Gal{\\'a}rraga, Luis and Delaunay, Julien and Dessalles, Jean-Louis},\n  booktitle = {Proceedings of EDBT/ICDT 2020},\n  year      = {2020}\n}",
+    "links": [
+      { "label": "Full Text", "url": "https://openproceedings.org/2020/conf/edbt/paper_238.pdf", "kind": "paper" },
+      { "label": "Technical Report", "url": "https://arxiv.org/pdf/1911.01157.pdf", "kind": "paper" },
+      { "label": "Code", "url": "https://gitlab.inria.fr/lgalarra/remi", "kind": "code" }
+    ]
+  }
+]

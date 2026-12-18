@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Site Analytics | Julien Delaunay</title>
+	<link rel="icon" href="images/me.jpeg" type="image/jpeg">
+	<link rel="stylesheet" href="css/website.css">
+	<script>
+		(function () {
+			const saved = localStorage.getItem('theme');
+			if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+				document.documentElement.classList.add('dark-mode');
+			}
+		})();
+	</script>
+</head>
+
+<body>
+	<nav class="top-navbar" aria-label="Primary navigation">
+		<div class="nav-inner">
+			<a href="index.html" class="nav-brand">Julien Delaunay</a>
+			<div class="nav-links">
+				<a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+				<a href="publications.html" class="nav-link" data-i18n="nav.publications">Publications</a>
+				<a href="demo.html" class="nav-link" data-i18n="nav.demo">XAI Demo</a>
+				<a href="blog.html" class="nav-link" data-i18n="nav.blog">Notes</a>
+				<a href="stats.html" class="nav-link active">Stats</a>
+			</div>
+			<div class="nav-controls">
+				<button id="theme-toggle" class="theme-toggle-inline" aria-label="Toggle dark/light mode">
+					<span class="theme-icon">🌙</span>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<main class="page-shell">
+		<section class="presentation stats-header-card">
+			<div class="stats-header-row">
+				<div>
+					<h1 style="margin: 0;">Visitor Analytics</h1>
+					<p style="margin: 0.35rem 0 0; color: var(--text-muted);">
+						100% Netlify-native · Cookie-free · Powered by Netlify Functions, Edge GeoIP &amp; Blobs
+					</p>
+				</div>
+				<div id="stats-controls" class="stats-controls" hidden>
+					<select id="stats-days" class="stats-select" aria-label="Date window">
+						<option value="7">Last 7 days</option>
+						<option value="30" selected>Last 30 days</option>
+						<option value="90">Last 90 days</option>
+					</select>
+					<button type="button" id="stats-refresh" class="btn btn-secondary btn-sm">Refresh</button>
+					<button type="button" id="stats-logout" class="btn btn-secondary btn-sm">Lock</button>
+				</div>
+			</div>
+		</section>
+
+		<section id="stats-login-card" class="presentation" style="max-width: 520px; margin: 2rem auto;">
+			<h2 style="margin-top: 0;">Private Dashboard</h2>
+			<p style="color: var(--text-muted); font-size: 0.95rem;">
+				Enter your <code>STATS_SECRET</code> passphrase configured in Netlify Environment Variables (Functions scope).
+			</p>
+			<form id="stats-login-form" class="stats-login-form">
+				<input type="password" id="stats-token-input" placeholder="Enter STATS_SECRET passphrase" required autocomplete="current-password">
+				<button type="submit" class="btn btn-primary">Unlock Dashboard</button>
+			</form>
+			<div id="stats-auth-error" class="form-error" style="display: none; margin-top: 1rem; padding: 1rem;"></div>
+		</section>
+
+		<section id="stats-dashboard" hidden>
+			<div class="stats-kpi-grid" id="stats-kpis"></div>
+
+			<div class="presentation" style="margin-bottom: 1.75rem;">
+				<div class="stats-card-head">
+					<h2>Daily Traffic</h2>
+					<span id="stats-context-badge" class="pub-type-badge pub-type-preprint"></span>
+				</div>
+				<div id="stats-daily-chart" class="stats-daily-chart"></div>
+			</div>
+
+			<div class="stats-two-col">
+				<div class="presentation">
+					<h2>Top Countries</h2>
+					<div id="stats-countries" class="stats-bar-list"></div>
+				</div>
+				<div class="presentation">
+					<h2>Top Cities</h2>
+					<div id="stats-cities" class="stats-bar-list"></div>
+				</div>
+			</div>
+
+			<div class="stats-two-col">
+				<div class="presentation">
+					<h2>Traffic Sources (Referrers)</h2>
+					<div id="stats-referrers" class="stats-bar-list"></div>
+				</div>
+				<div class="presentation">
+					<h2>Top Pages</h2>
+					<div id="stats-pages" class="stats-bar-list"></div>
+				</div>
+			</div>
+
+			<div class="stats-two-col">
+				<div class="presentation">
+					<h2>Custom Interactions</h2>
+					<div id="stats-events" class="stats-bar-list"></div>
+				</div>
+				<div class="presentation">
+					<h2>Devices</h2>
+					<div id="stats-devices" class="stats-bar-list"></div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<script src="website.js"></script>
+	<script>
+		(function () {
+			const TOKEN_KEY = 'jd_stats_token';
+			const loginCard = document.getElementById('stats-login-card');
+			const dashboard = document.getElementById('stats-dashboard');
+			const controls = document.getElementById('stats-controls');
+			const authErr = document.getElementById('stats-auth-error');
+			const form = document.getElementById('stats-login-form');
+			const tokenInput = document.getElementById('stats-token-input');
+			const daysSelect = document.getElementById('stats-days');
+
+			function escapeHtml(s) {
+				return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+			}
+
+			function countryFlag(code) {
+				if (!code || code === 'XX' || code.length !== 2) return '🌍';
+				const cp = [...code.toUpperCase()].map(c => 127397 + c.charCodeAt(0));
+				return String.fromCodePoint(...cp);
+			}
+
+			function countryLabel(code) {
+				if (!code || code === 'XX') return 'Unknown';
+				try {
+					const dn = new Intl.DisplayNames(['en'], { type: 'region' });
+					return dn.of(code.toUpperCase()) || code;
+				} catch {
+					return code;
+				}
+			}
+
+			function renderBarList(el, items, labelFn, emptyMsg) {
+				if (!items || items.length === 0) {
+					el.innerHTML = `<p class="empty-state">${escapeHtml(emptyMsg || 'No data recorded yet.')}</p>`;
+					return;
+				}
+				const max = Math.max(...items.map(i => i.count), 1);
+				el.innerHTML = items.map(item => {
+					const pct = Math.max(4, Math.round((item.count / max) * 100));
+					return `
+						<div class="stats-bar-item">
+							<div class="stats-bar-row-top">
+								<span>${labelFn(item)}</span>
+								<strong>${item.count}</strong>
+							</div>
+							<div class="stats-bar-track">
+								<div class="stats-bar-fill" style="width:${pct}%"></div>
+							</div>
+						</div>
+					`;
+				}).join('');
+			}
+
+			function renderDailyChart(el, daily) {
+				if (!daily || daily.length === 0) {
+					el.innerHTML = '<p class="empty-state">No traffic data yet.</p>';
+					return;
+				}
+				const maxPv = Math.max(...daily.map(d => d.pageviews), 1);
+				el.innerHTML = `
+					<div class="daily-bars-wrap">
+						${daily.map(d => {
+							const h = d.pageviews > 0 ? Math.max(6, Math.round((d.pageviews / maxPv) * 120)) : 2;
+							return `
+								<div class="daily-col" title="${escapeHtml(d.date)}: ${d.pageviews} views, ${d.uniqueVisitors} unique visitors">
+									<div class="daily-bar" style="height:${h}px"></div>
+									<span class="daily-label">${escapeHtml(d.date.slice(5))}</span>
+								</div>
+							`;
+						}).join('')}
+					</div>
+				`;
+			}
+
+			function renderDashboard(data) {
+				loginCard.hidden = true;
+				dashboard.hidden = false;
+				controls.hidden = false;
+
+				document.getElementById('stats-context-badge').textContent = `${data.context} · ${data.days}d`;
+
+				const s = data.summary || {};
+				document.getElementById('stats-kpis').innerHTML = `
+					<div class="pub-metric-card"><span class="pub-metric-value">${s.totalPageviews || 0}</span><span class="pub-metric-label">Pageviews</span></div>
+					<div class="pub-metric-card"><span class="pub-metric-value">${s.uniqueVisitors || 0}</span><span class="pub-metric-label">Unique Visitors</span></div>
+					<div class="pub-metric-card"><span class="pub-metric-value">${s.cvDownloads || 0}</span><span class="pub-metric-label">CV Downloads</span></div>
+					<div class="pub-metric-card"><span class="pub-metric-value">${(s.demoInteractions || 0) + (s.bibtexCopies || 0) + (s.llmCopies || 0)}</span><span class="pub-metric-label">Demo / BibTeX / LLM</span></div>
+				`;
+
+				renderDailyChart(document.getElementById('stats-daily-chart'), data.daily);
+				renderBarList(document.getElementById('stats-countries'), data.countries, i => `${countryFlag(i.code)} ${escapeHtml(countryLabel(i.code))}`, 'No country data yet.');
+				renderBarList(document.getElementById('stats-cities'), data.cities, i => `${countryFlag(i.country)} ${escapeHtml(i.city)}`, 'No city data yet.');
+				renderBarList(document.getElementById('stats-referrers'), data.referrers, i => escapeHtml(i.domain === 'direct' ? 'Direct / Bookmark' : i.domain), 'No referrers yet.');
+				renderBarList(document.getElementById('stats-pages'), data.pages, i => `<code>${escapeHtml(i.path)}</code>`, 'No pageviews yet.');
+				renderBarList(document.getElementById('stats-events'), data.events, i => `<strong>${escapeHtml(i.event)}</strong> · ${escapeHtml(i.label)}`, 'No custom interactions yet.');
+
+				const dev = data.devices || { desktop: 0, mobile: 0, tablet: 0 };
+				renderBarList(document.getElementById('stats-devices'), [
+					{ name: 'Desktop', count: dev.desktop || 0 },
+					{ name: 'Mobile', count: dev.mobile || 0 },
+					{ name: 'Tablet', count: dev.tablet || 0 }
+				].filter(x => x.count > 0), i => escapeHtml(i.name), 'No device data yet.');
+			}
+
+			async function loadStats(token) {
+				authErr.style.display = 'none';
+				if (window.location.protocol === 'file:') {
+					authErr.textContent = 'Stats API requires Netlify deployment or `netlify dev` (cannot run over file://).';
+					authErr.style.display = 'block';
+					return;
+				}
+				try {
+					const days = daysSelect.value || '30';
+					const res = await fetch(`/api/stats?days=${encodeURIComponent(days)}`, {
+						headers: { Authorization: `Bearer ${token}` }
+					});
+					const data = await res.json().catch(() => ({}));
+					if (!res.ok) {
+						if (res.status === 401) sessionStorage.removeItem(TOKEN_KEY);
+						authErr.textContent = data.error || `Error ${res.status}`;
+						authErr.style.display = 'block';
+						loginCard.hidden = false;
+						dashboard.hidden = true;
+						controls.hidden = true;
+						return;
+					}
+					sessionStorage.setItem(TOKEN_KEY, token);
+					renderDashboard(data);
+				} catch (err) {
+					authErr.textContent = `Could not reach /api/stats: ${err.message}`;
+					authErr.style.display = 'block';
+				}
+			}
+
+			form.addEventListener('submit', (e) => {
+				e.preventDefault();
+				const token = tokenInput.value.trim();
+				if (token) loadStats(token);
+			});
+
+			document.getElementById('stats-refresh').addEventListener('click', () => {
+				const token = sessionStorage.getItem(TOKEN_KEY);
+				if (token) loadStats(token);
+			});
+
+			daysSelect.addEventListener('change', () => {
+				const token = sessionStorage.getItem(TOKEN_KEY);
+				if (token) loadStats(token);
+			});
+
+			document.getElementById('stats-logout').addEventListener('click', () => {
+				sessionStorage.removeItem(TOKEN_KEY);
+				tokenInput.value = '';
+				loginCard.hidden = false;
+				dashboard.hidden = true;
+				controls.hidden = true;
+			});
+
+			const existing = sessionStorage.getItem(TOKEN_KEY);
+			if (existing) loadStats(existing);
+		})();
+	</script>
+</body>
+
+</html>

@@ -2,21 +2,19 @@
 <html lang="en">
 
 <head>
-	<title>Julien Delaunay's Personal Website</title>
-	<link rel="icon" href="images/me.jpeg" type="image/jpeg">
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Julien Delaunay | PhD Researcher in Computer Science</title>
+	<link rel="icon" href="images/me.jpeg" type="image/jpeg">
 	<meta name="description"
-		content="Personal website of Julien Delaunay, PhD researcher in Computer Science specializing in Explainable AI (XAI), NLP, and HCI.">
+		content="Personal website of Julien Delaunay, PhD researcher in Computer Science specializing in Explainable AI (XAI), NLP, AI Safety, and HCI.">
 	<meta property="og:title" content="Julien Delaunay | AI Researcher">
 	<meta property="og:description"
-		content="PhD researcher in Computer Science at Top Doctors, specializing in NLP and Explainable AI.">
+		content="PhD researcher in Computer Science at Top Doctors, specializing in NLP, Explainable AI, and AI Safety.">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://julien-delaunay.netlify.app">
 	<meta property="og:image" content="https://julien-delaunay.netlify.app/images/me.jpeg">
 
-	<!-- Google Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link
@@ -24,253 +22,318 @@
 		rel="stylesheet">
 
 	<link rel="stylesheet" href="css/website.css">
+	<script>
+		(function () {
+			const saved = localStorage.getItem('theme');
+			if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+				document.documentElement.classList.add('dark-mode');
+			}
+		})();
+	</script>
 </head>
 
 <body>
-	<!-- Theme toggle -->
-	<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
-		<span class="theme-icon">🌙</span>
-	</button>
+	<nav class="top-navbar" aria-label="Primary navigation">
+		<div class="nav-inner">
+			<a href="index.html" class="nav-brand">Julien Delaunay</a>
+			<div class="nav-links">
+				<a href="index.html" class="nav-link active" data-i18n="nav.home">Home</a>
+				<a href="publications.html" class="nav-link" data-i18n="nav.publications">Publications</a>
+				<a href="demo.html" class="nav-link" data-i18n="nav.demo">XAI Demo</a>
+				<a href="blog.html" class="nav-link" data-i18n="nav.blog">Notes</a>
+				<a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+			</div>
+			<div class="nav-controls">
+				<div class="lang-switcher" role="group" aria-label="Language">
+					<button type="button" class="lang-btn" data-lang="en">EN</button>
+					<button type="button" class="lang-btn" data-lang="fr">FR</button>
+					<button type="button" class="lang-btn" data-lang="es">ES</button>
+				</div>
+				<button id="theme-toggle" class="theme-toggle-inline" aria-label="Toggle dark/light mode">
+					<span class="theme-icon">🌙</span>
+				</button>
+			</div>
+		</div>
+	</nav>
 
 	<header class="containerintro">
 		<img class="img-circle" src="images/me.jpeg" alt="Julien Delaunay">
 		<div class="intro">
 			<h1>Julien DELAUNAY</h1>
-			<h2>PhD Researcher in Computer Science</h2>
-			<h3>Top Doctors, Barcelona</h3>
+			<h2 data-i18n="hero.role">PhD Researcher in Computer Science</h2>
+			<h3 data-i18n="hero.location">Top Doctors, Barcelona</h3>
 		</div>
 	</header>
 
-	<div class="header-spacer"></div> <!-- Space between face/presentation and first blocks -->
-
+	<div class="header-spacer"></div>
 
 	<main class="container">
 		<div class="boxleft">
 			<section id="news" class="social">
-				<h1>Latest News</h1>
+				<h1 data-i18n="news.title">Latest News</h1>
 				<div class="news-content">
-					<p><b>August 2025:</b> Published <a href="https://dl.acm.org/doi/10.1145/3711011">"Impact of
-							Explanation Techniques..."</a> at <strong>CSCW 2025</strong> — a top venue for HCI research.
-					</p>
-					<p><b>March 2025:</b> Published "Evaluating the Effectiveness of LLMs in Converting Clinical Data to
-						FHIR Format" in <strong>Applied Sciences MDPI</strong>.</p>
-					<p><b>February 2025:</b> Collaborative work with <strong>MLCommons</strong> available on <a
-							href="https://arxiv.org/abs/2503.05731">arXiv</a>, assessing LLM safety.</p>
-					<p><b>December 2024:</b> "Predicting Diagnostics in Cardiology Using LLMs" published in Applied
-						Sciences MDPI.</p>
-					<p><b>May 2024:</b> Presented at <strong>XAI4U event</strong> dedicated to XAI for end-users.</p>
-					<p><b>December 2023:</b> Successfully defended my PhD thesis at Inria Rennes.</p>
+					<p data-i18n-html="news.dec2026_sprint"><b>December 2026:</b> Built <a href="https://github.com/Hacxmr/fluffy-ginger-risk" target="_blank" rel="noopener">Who Is Directing the Agent?</a> during Apart Research's <a href="https://apartresearch.com/sprints/agent-attribution-2026" target="_blank" rel="noopener">Agent Attribution Hackathon</a> to detect live human steering of AI agents.</p>
+					<p data-i18n-html="news.nov2026_talk"><b>November 2026:</b> Presented at an <strong>AI x Safety Barcelona</strong> event on the explainability and calibration of Jev-style System-1 decision models.</p>
+					<p data-i18n-html="news.nov2026_preprint"><b>November 2026:</b> Released preprint <a href="https://arxiv.org/abs/2611.12521" target="_blank" rel="noopener">arXiv:2611.12521</a> auditing Jev-style System-1 decision models — try the <a href="demo.html">interactive XAI demo</a>.</p>
+					<p data-i18n-html="news.nov2026_epistemics"><b>November 2026:</b> Built <a href="https://github.com/j2launay/system1-mechanistic-epistemics" target="_blank" rel="noopener">Mechanistic Epistemic Auditing of System 1 Models</a> during Apart Research's <a href="https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15" target="_blank" rel="noopener">AI x Epistemics Research Sprint</a>.</p>
+					<p data-i18n-html="news.oct2026_hackathon"><b>October 2026:</b> Won 1st place at the <a href="https://www.aicampus.barcelona/program/ai-hackathon-2026-10-27" target="_blank" rel="noopener">AI Campus Barcelona Hackathon</a>.</p>
+					<p data-i18n-html="news.jul2026_paper"><b>July 2026:</b> Published <a href="https://www.mdpi.com/2076-3417/16/14/6961" target="_blank" rel="noopener">"A Modular Evaluation of AI-Assisted Clinical Documentation"</a> in <strong>Applied Sciences (MDPI)</strong>.</p>
+					<p data-i18n-html="news.voiceai_2026"><b>2026:</b> Presented Top Doctors' ambient AI medical scribe at <a href="https://luma.com/voiceai-barcelona?tk=rvHMRf" target="_blank" rel="noopener">Voice AI Space Barcelona</a> (<a href="https://www.youtube.com/watch?v=GR1Cys-MU04&list=PLb0Bfz7LlsPOwsBmKJwl0LWZoWYy8d0Et" target="_blank" rel="noopener">YouTube talk</a>).</p>
+					<p data-i18n-html="news.aug2025"><b>August 2025:</b> Published <a href="https://dl.acm.org/doi/10.1145/3711011" target="_blank" rel="noopener">"Impact of Explanation Techniques..."</a> at <strong>CSCW 2025</strong> — a top venue for HCI research.</p>
+					<p data-i18n-html="news.mar2025"><b>March 2025:</b> Published "Evaluating the Effectiveness of LLMs in Converting Clinical Data to FHIR Format" in <strong>Applied Sciences MDPI</strong>.</p>
+					<p data-i18n-html="news.feb2025"><b>February 2025:</b> Collaborative work with <strong>MLCommons</strong> available on <a href="https://arxiv.org/abs/2503.05731" target="_blank" rel="noopener">arXiv</a>, assessing LLM safety.</p>
+					<p data-i18n-html="news.dec2023"><b>December 2023:</b> Successfully defended my PhD thesis at Inria Rennes.</p>
 				</div>
 			</section>
 
 			<section id="about" class="presentation">
-				<h1>About Me</h1>
-				<p>I am a researcher and engineer dedicated to the intersection of <strong>Explainable AI
-						(XAI)</strong>, <strong>Natural Language Processing (NLP)</strong>, and <strong>Human-Computer
-						Interaction (HCI)</strong>. I earned my PhD from Inria Rennes, where my research focused on the
-					design and evaluation of explanation techniques to enhance user comprehension and confidence in
-					complex machine learning models. My doctoral work specifically explored how the representation and
-					technique of explanations affect human trust and decision-making in high-stakes environments.</p>
-				<p>In my current role as an <strong>R&D Scientist at Top Doctors</strong> in Barcelona, I lead the
-					integration of Large Language Models (LLMs) into clinical workflows. My work involves developing
-					robust systems for clinical data structured extraction, automated diagnostic assistance, and
-					patient-facing AI tools that prioritize transparency and reliability. I bridge the gap between
-					cutting-edge research and production-ready healthcare applications, ensuring that AI solutions are
-					both technically sound and ethically grounded.</p>
-				<p>Beyond technical implementation, I am deeply interested in how humans perceive and interact with AI.
-					I strive to build systems that don't just provide answers, but offer meaningful insights, ensuring
-					that AI remains a supportive and understandable tool for both professionals and the general public.
-					Whether it's through multi-modal interfaces or innovative explanation frameworks, my goal is to
-					create AI that empowers users rather than obscures the truth.</p>
+				<h1 data-i18n="about.title">About Me</h1>
+				<p data-i18n-html="about.p1">I am a researcher and engineer dedicated to the intersection of <strong>Explainable AI (XAI)</strong>, <strong>Natural Language Processing (NLP)</strong>, and <strong>Human-Computer Interaction (HCI)</strong>. I earned my PhD from Inria Rennes, where my research focused on the design and evaluation of explanation techniques to enhance user comprehension and confidence in complex machine learning models.</p>
+				<p data-i18n-html="about.p2">In my current role as an <strong>R&amp;D Scientist at Top Doctors</strong> in Barcelona, I lead the integration of Large Language Models (LLMs) into clinical workflows. My work involves developing robust systems for clinical data structured extraction, automated diagnostic assistance, and patient-facing AI tools that prioritize transparency and reliability.</p>
+				<p data-i18n-html="about.p3">Beyond technical implementation, I am deeply interested in AI safety, model calibration, and how humans perceive and interact with AI. Whether through System-1 decision auditing, multi-modal interfaces, or explanation frameworks, my goal is to build AI that remains transparent, auditable, and empowering.</p>
 				<div class="cv-links" style="margin-top: 1.5rem;">
-					<a href="./Academic_CV.pdf" class="btn btn-secondary">Academic CV</a>
-					<a href="./CV.pdf" class="btn btn-secondary">Industry CV</a>
+					<a href="./Academic_CV.pdf" class="btn btn-secondary" data-i18n="about.cv_academic">Academic CV</a>
+					<a href="./CV.pdf" class="btn btn-secondary" data-i18n="about.cv_industry">Industry CV</a>
+				</div>
+			</section>
+
+			<section id="talks" class="presentation">
+				<h1 data-i18n="talks.title">Talks &amp; Hackathons</h1>
+				<p class="section-description" data-i18n="talks.subtitle">Recent community talks, AI safety presentations, and weekend research sprints.</p>
+				<div class="talks-grid">
+					<article class="talk-card">
+						<div class="talk-meta" data-i18n="talks.bcn_meta">November 2026 · Barcelona, Spain · Speaker</div>
+						<h3 data-i18n="talks.bcn_title">AI x Safety Barcelona — Explainability of System-1 Jev-Style Decision Models</h3>
+						<p data-i18n="talks.bcn_desc">Presented findings from our cross-architecture audit (arXiv:2611.12521) on runtime confidence semantics, cross-question interference, prompt-injection guardrails, and logit-space S1-SHAP explanations.</p>
+						<div class="pub-actions">
+							<a href="demo.html" class="pub-action-btn pub-action-accent" data-i18n="talks.bcn_demo">Try XAI Demo</a>
+							<a href="https://arxiv.org/abs/2611.12521" target="_blank" rel="noopener" class="pub-action-btn" data-i18n="talks.bcn_paper">Read Preprint</a>
+						</div>
+					</article>
+
+					<article class="talk-card">
+						<div class="talk-meta" data-i18n="talks.voice_meta">2026 · Voice AI Space Barcelona · Speaker</div>
+						<h3 data-i18n="talks.voice_title">Voice AI Space Barcelona — Top Doctors' Ambient AI Medical Scribe for Clinical Reports</h3>
+						<p data-i18n="talks.voice_desc">Presented the architecture and modular ASR–LLM evaluation behind Top Doctors' ambient medical scribe for turning clinical consultations into structured reports.</p>
+						<div class="pub-actions">
+							<a href="https://www.youtube.com/watch?v=GR1Cys-MU04&list=PLb0Bfz7LlsPOwsBmKJwl0LWZoWYy8d0Et" target="_blank" rel="noopener" class="pub-action-btn pub-action-accent" data-i18n="talks.watch_yt">Watch on YouTube</a>
+							<a href="https://luma.com/voiceai-barcelona?tk=rvHMRf" target="_blank" rel="noopener" class="pub-action-btn" data-i18n="talks.seminar_link">Seminar Page</a>
+							<a href="https://www.mdpi.com/2076-3417/16/14/6961" target="_blank" rel="noopener" class="pub-action-btn" data-i18n="talks.mdpi_paper">MDPI Paper</a>
+						</div>
+					</article>
+
+					<article class="talk-card">
+						<div class="talk-meta" data-i18n="talks.aicampus_meta">October 27, 2026 · AI Campus Barcelona · 1st Place Winner</div>
+						<h3 data-i18n="talks.aicampus_title">AI Campus Barcelona — AI Hackathon Winner</h3>
+						<p data-i18n="talks.aicampus_desc">Won the live 3-hour competitive AI Hackathon (Superhero Battle Arena) hosted at AI Campus Barcelona in partnership with Vonage.</p>
+						<div class="pub-actions">
+							<a href="https://www.aicampus.barcelona/program/ai-hackathon-2026-10-27" target="_blank" rel="noopener" class="pub-action-btn" data-i18n="talks.sprint_link">Event Page</a>
+						</div>
+					</article>
+
+					<article class="talk-card">
+						<div class="talk-meta" data-i18n="talks.attr_meta">December 11–13, 2026 · Apart Research Sprint</div>
+						<h3 data-i18n="talks.attr_title">Apart Research: Who Is Directing the Agent? (Agent Attribution Hackathon)</h3>
+						<p data-i18n="talks.attr_desc">Built a sealed fake-shell and Docker evaluation harness planting surprises next to boring twins across 320 runs to test whether timing and canary reactions reveal live human steering.</p>
+						<div class="pub-actions">
+							<a href="https://github.com/Hacxmr/fluffy-ginger-risk" target="_blank" rel="noopener" class="pub-action-btn" data-i18n="talks.repo_link">GitHub Repo</a>
+							<a href="https://apartresearch.com/sprints/agent-attribution-2026" target="_blank" rel="noopener" class="pub-action-btn" data-i18n="talks.sprint_link">Event Page</a>
+							<a href="blog.html?post=apart-sprints-2026-ai-safety" class="pub-action-btn pub-action-accent" data-i18n="talks.read_notes">Read Sprint Notes</a>
+						</div>
+					</article>
+
+					<article class="talk-card">
+						<div class="talk-meta" data-i18n="talks.epist_meta">November 13–15, 2026 · Apart Research Sprint</div>
+						<h3 data-i18n="talks.epist_title">Apart Research: Mechanistic Epistemic Auditing of System 1 Models</h3>
+						<p data-i18n="talks.epist_desc">Added Top-K sparse bottlenecks, training-free HANS &amp; Clinical Triage shortcut surgery via Gram-Schmidt projection, and cross-question KL decoupling on local 0.8B–9B models.</p>
+						<div class="pub-actions">
+							<a href="https://github.com/j2launay/system1-mechanistic-epistemics" target="_blank" rel="noopener" class="pub-action-btn" data-i18n="talks.repo_link">GitHub Repo</a>
+							<a href="https://apartresearch.com/sprints/ai-x-epistemics-research-sprint-2026-11-13-to-2026-11-15" target="_blank" rel="noopener" class="pub-action-btn" data-i18n="talks.sprint_link">Event Page</a>
+							<a href="blog.html?post=apart-sprints-2026-ai-safety" class="pub-action-btn pub-action-accent" data-i18n="talks.read_notes">Read Sprint Notes</a>
+						</div>
+					</article>
 				</div>
 			</section>
 
 			<section id="experience" class="workexperience">
-				<!-- Work Experience -->
 				<section id="workexperience">
-					<h1>Work Experience</h1>
+					<h1 data-i18n="exp.title">Work Experience</h1>
 					<div class="timeline">
 						<div class="timeline-item">
 							<div class="timeline-dot"></div>
 							<div class="timeline-content">
-								<h3>Researcher in NLP & AI @ Top Doctors</h3>
-								<p class="timeline-date">2024 - Present | Barcelona, Spain</p>
-								<p>Developing chatbots to empower patients in specialist discovery and providing
-									intuitive AI explanations for healthcare professionals. Leading LLM integration for
-									clinical workflows.</p>
+								<h3 data-i18n="exp.td_role">Researcher in NLP &amp; AI @ Top Doctors</h3>
+								<p class="timeline-date" data-i18n="exp.td_date">2024 - Present | Barcelona, Spain</p>
+								<p data-i18n="exp.td_desc">Developing chatbots to empower patients in specialist discovery and providing intuitive AI explanations for healthcare professionals. Leading LLM integration for clinical workflows.</p>
 							</div>
 						</div>
 						<div class="timeline-item">
 							<div class="timeline-dot"></div>
 							<div class="timeline-content">
-								<h3>PhD Student in Explainable AI @ Inria</h3>
-								<p class="timeline-date">2020 - 2024 | Rennes, France</p>
-								<p>Supervised by Christine Largouët and Luis Galarraga. Researched user comprehension
-									and trust in AI.
-									Developed methods for linear and global explainability in NLP models.</p>
+								<h3 data-i18n="exp.phd_role">PhD Student in Explainable AI @ Inria</h3>
+								<p class="timeline-date" data-i18n="exp.phd_date">2020 - 2024 | Rennes, France</p>
+								<p data-i18n="exp.phd_desc">Supervised by Christine Largouët and Luis Galárraga. Researched user comprehension and trust in AI. Developed methods for linear and global explainability in NLP models.</p>
 							</div>
 						</div>
 						<div class="timeline-item">
 							<div class="timeline-dot"></div>
 							<div class="timeline-content">
-								<h3>Visiting Researcher @ Aalborg University</h3>
-								<p class="timeline-date">2023 | Aalborg, Denmark</p>
-								<p>Collaborated on evaluating human-centered XAI with Niels van Berkel and the HCI
-									group.</p>
+								<h3 data-i18n="exp.aau_role">Visiting Researcher @ Aalborg University</h3>
+								<p class="timeline-date" data-i18n="exp.aau_date">2023 | Aalborg, Denmark</p>
+								<p data-i18n="exp.aau_desc">Collaborated on evaluating human-centered XAI with Niels van Berkel and the HCI group.</p>
 							</div>
 						</div>
 						<div class="timeline-item">
 							<div class="timeline-dot"></div>
 							<div class="timeline-content">
-								<h3>Research Intern @ Inria Rennes / LIRIS</h3>
-								<p class="timeline-date">2019 - 2020 | France</p>
-								<p>Focused on mining intuitive referring expressions in knowledge graph.
-								</p>
+								<h3 data-i18n="exp.intern_role">Research Intern @ Inria Rennes / LIRIS</h3>
+								<p class="timeline-date" data-i18n="exp.intern_date">2019 - 2020 | France</p>
+								<p data-i18n="exp.intern_desc">Focused on mining intuitive referring expressions in knowledge graphs.</p>
 							</div>
 						</div>
 					</div>
 				</section>
 
-				<!-- Publications -->
 				<section id="publications">
-					<h1>Selected Publications</h1>
+					<h1 data-i18n="pubs.title">Selected Publications</h1>
+					<div id="pub-metrics" class="pub-metrics-strip"></div>
 					<div id="publications-list">
-						<p class="loading-text">Loading publications... 📡</p>
+						<p class="loading-text" data-i18n="pubs.loading">Loading publications...</p>
 					</div>
 					<div style="text-align: center; margin-top: 2rem;">
-						<a href="publications.html" class="btn btn-primary">View Full Publication List →</a>
+						<a href="publications.html" class="btn btn-primary" data-i18n="pubs.view_all">View Full Publication List →</a>
 					</div>
 				</section>
 
 				<section id="teaching" class="education">
-					<h1>Teaching</h1>
+					<h1 data-i18n="teach.title">Teaching</h1>
 					<div class="teaching-grid">
 						<div class="skill-group">
 							<strong>Prediction Methods (2020–2023)</strong>
 							<p>M1 Level – ISTIC, Rennes 1 University</p>
-							<p style="font-size: 0.9rem; opacity: 0.8;">Taught time series analysis (AR models,
-								exponential smoothing) and supervised house price prediction competitions.</p>
+							<p style="font-size: 0.9rem; opacity: 0.8;">Taught time series analysis (AR models, exponential smoothing) and supervised house price prediction competitions.</p>
 						</div>
 						<div class="skill-group">
-							<strong>Machine Learning & Pandas (2023)</strong>
+							<strong>Machine Learning &amp; Pandas (2023)</strong>
 							<p>M1 Level – Institut Agro Rennes</p>
-							<p style="font-size: 0.9rem; opacity: 0.8;">Hands-on Python workshops using scikit-learn,
-								numpy, and pandas for real-world data science projects.</p>
+							<p style="font-size: 0.9rem; opacity: 0.8;">Hands-on Python workshops using scikit-learn, numpy, and pandas for real-world data science projects.</p>
 						</div>
 						<div class="skill-group">
 							<strong>Introduction to Neural Networks (2021–2022)</strong>
 							<p>M2 Level – ENSAI</p>
-							<p style="font-size: 0.9rem; opacity: 0.8;">Deep learning fundamentals for tabular and image
-								data, including CV projects like dog vs. cat classification.</p>
+							<p style="font-size: 0.9rem; opacity: 0.8;">Deep learning fundamentals for tabular and image data, including CV projects like dog vs. cat classification.</p>
 						</div>
 						<div class="skill-group">
 							<strong>Technology Monitoring (2020–2022)</strong>
 							<p>M2 Level – ISTIC, Rennes 1 University</p>
-							<p style="font-size: 0.9rem; opacity: 0.8;">Evaluated student reports and oral presentations
-								on emerging technologies and scientific trends.</p>
+							<p style="font-size: 0.9rem; opacity: 0.8;">Evaluated student reports and oral presentations on emerging technologies and scientific trends.</p>
 						</div>
 						<div class="skill-group">
 							<strong>Office Tools for Data Science (2020–2022)</strong>
 							<p>L3 Level – ENSAI</p>
-							<p style="font-size: 0.9rem; opacity: 0.8;">Specialized Excel and LaTeX training for
-								professional statisticians across multiple groups.</p>
+							<p style="font-size: 0.9rem; opacity: 0.8;">Specialized Excel and LaTeX training for professional statisticians across multiple groups.</p>
 						</div>
 						<div class="skill-group">
 							<strong>Object Programming in Java (2020–2022)</strong>
 							<p>L2 Level – ISTIC, Rennes 1 University</p>
-							<p style="font-size: 0.9rem; opacity: 0.8;">Core OOP concepts, inheritance, and data
-								structures. Developed a Tower Defense game as a final project.</p>
+							<p style="font-size: 0.9rem; opacity: 0.8;">Core OOP concepts, inheritance, and data structures. Developed a Tower Defense game as a final project.</p>
 						</div>
 					</div>
 				</section>
 
 				<section id="projects" class="publication">
-					<h1>🤖 Featured Projects</h1>
-					<p class="section-description">A selection of my work in Medical AI, Explainable Machine Learning,
-						and Data Infrastructure.</p>
+					<h1 data-i18n="projects.title">Featured Projects</h1>
+					<p class="section-description" data-i18n="projects.subtitle">A selection of my work in Explainable AI, Medical AI, and Data Infrastructure.</p>
 
 					<div class="projects-grid">
+						<div class="project-card project-card-highlight">
+							<div class="demo-logo-thumb" aria-hidden="true">S1<br><span>XAI</span></div>
+							<div class="project-content">
+								<h3 data-i18n="projects.jev_title">System-1 Guardrail · S1-SHAP &amp; LIME Inspector</h3>
+								<p data-i18n="projects.jev_desc">Interactive explainability audit for Jev-style single-pass System-1 decision models on prompt-injection detection. Compare Tev1-4B, d1-3B, and Laya-421M across S1-SHAP (logit space), LIME, and KernelSHAP.</p>
+								<div class="pub-actions">
+									<a href="demo.html" class="pub-action-btn pub-action-accent" data-i18n="projects.jev_demo">Launch Interactive Demo</a>
+									<a href="https://arxiv.org/abs/2611.12521" target="_blank" rel="noopener" class="pub-action-btn">arXiv:2611.12521</a>
+									<a href="https://github.com/j2launay/jev-decision-models-xai" target="_blank" rel="noopener" class="pub-action-btn">GitHub</a>
+								</div>
+							</div>
+						</div>
+
 						<div class="project-card">
 							<img src="images/nanocorp.png" alt="NanoRank" class="img-article">
 							<div class="project-content">
 								<h3>NanoRank: Esports Scouting Application</h3>
-								<p>An application for scouting players in competitive games like Rocket League, League
-									of Legends, and Counter-Strike. Built for the Nanocorp ecosystem to analyze player
-									performance and potential.</p>
+								<p>An application for scouting players in competitive games like Rocket League, League of Legends, and Counter-Strike. Built for the Nanocorp ecosystem to analyze player performance and potential.</p>
 								<div class="project-links">
-									<a href="https://nanorank.nanocorp.app/" class="btn-primary">Website</a>
+									<a href="https://nanorank.nanocorp.app/" target="_blank" rel="noopener" class="pub-action-btn pub-action-accent">Website</a>
 								</div>
 							</div>
 						</div>
 
-						<!-- TDListener -->
 						<div class="project-card">
 							<img src="images/tdlistener.png" alt="TDListener" class="img-article">
 							<div class="project-content">
 								<h3>TDListener: A Medical AI Scribe</h3>
-								<p>A tool that leverages AI to automatically transcribe and summarize medical
-									consultations, freeing up doctors to focus on their patients. It processes clinical
-									audio into structured SOAP notes.</p>
-								<div class="project-links">
-									<a href="https://www.topdoctors.es" class="btn-primary">Website</a>
+								<p>A tool that leverages AI to automatically transcribe and summarize medical consultations, freeing up doctors to focus on their patients. It processes clinical audio into structured SOAP notes.</p>
+								<div class="pub-actions">
+									<a href="https://www.mdpi.com/2076-3417/16/14/6961" target="_blank" rel="noopener" class="pub-action-btn pub-action-accent">MDPI 2026 Paper</a>
+									<a href="https://www.youtube.com/watch?v=GR1Cys-MU04&list=PLb0Bfz7LlsPOwsBmKJwl0LWZoWYy8d0Et" target="_blank" rel="noopener" class="pub-action-btn">Voice AI Talk</a>
+									<a href="https://www.topdoctors.es" target="_blank" rel="noopener" class="pub-action-btn">Website</a>
 								</div>
 							</div>
 						</div>
 
-						<!-- Global -->
 						<div class="project-card">
 							<img src="images/global.png" alt="Global Data Space" class="img-article">
 							<div class="project-content">
 								<h3>Global: Shared Data Space for Clinical and Hospitals</h3>
-								<p>A secure and collaborative platform for sharing clinical and hospital data, designed
-									to accelerate research and improve patient care through interoperable FHIR
-									standards.</p>
+								<p>A secure and collaborative platform for sharing clinical and hospital data, designed to accelerate research and improve patient care through interoperable FHIR standards.</p>
 								<div class="project-links">
-									<a href="https://www.topdoctors.es" class="btn-primary">Website</a>
+									<a href="https://www.topdoctors.es" target="_blank" rel="noopener" class="pub-action-btn">Website</a>
 								</div>
 							</div>
 						</div>
 
-						<!-- Therapy -->
 						<div class="project-card">
 							<img src="images/therapy_new.png" alt="Therapy XAI" class="img-article">
 							<div class="project-content">
 								<h3>Therapy: Global Explainability of NLP Models</h3>
-								<p>This project introduces a method for generating global explanations for NLP models
-									through a cooperative generation process. It helps in understanding the overall
-									behavior of complex models.</p>
+								<p>This project introduces a method for generating global explanations for NLP models through a cooperative generation process. It helps in understanding the overall behavior of complex models.</p>
 								<div class="project-links">
-									<a href="https://coria-taln-2023.sciencesconf.org/461410/document"
-										class="btn-primary">Paper</a>
+									<a href="https://coria-taln-2023.sciencesconf.org/461410/document" target="_blank" rel="noopener" class="pub-action-btn">Paper</a>
 								</div>
 							</div>
 						</div>
+
 						<div class="project-card">
 							<img src="images/ape_new.png" alt="APE Research" class="img-article">
 							<div class="project-content">
 								<h3>APE: When Should We Use Linear Explanations?</h3>
-								<p>Investigates the suitability of linear explanation models for different ML models and
-									data instances, providing practical guidance for model interpretability.</p>
+								<p>Investigates the suitability of linear explanation models for different ML models and data instances, providing practical guidance for model interpretability.</p>
 								<div class="project-links">
-									<a href="https://dl.acm.org/doi/abs/10.1145/3511808.3557489"
-										class="btn-primary">Paper</a>
+									<a href="https://dl.acm.org/doi/abs/10.1145/3511808.3557489" target="_blank" rel="noopener" class="pub-action-btn">Paper</a>
 								</div>
 							</div>
 						</div>
+
 						<div class="project-card">
 							<img src="images/anchors.png" alt="Anchors Research" class="img-article">
 							<div class="project-content">
 								<h3>Improving Anchor-based Explanations</h3>
-								<p>Enhancing Anchor-based XAI by improving tabular data discretization and extending
-									search space for more robust textual explanations.</p>
+								<p>Enhancing Anchor-based XAI by improving tabular data discretization and extending search space for more robust textual explanations.</p>
 								<div class="project-links">
-									<a href="http://luisgalarraga.de/docs/cikm2020.pdf" class="btn-primary">Paper</a>
+									<a href="http://luisgalarraga.de/docs/cikm2020.pdf" target="_blank" rel="noopener" class="pub-action-btn">Paper</a>
 								</div>
 							</div>
 						</div>
+					</div>
+				</section>
+
+				<section id="notes" class="presentation" style="margin-top: 2.5rem;">
+					<h1 data-i18n="notes.title">Latest Research Notes</h1>
+					<div id="home-notes-list"></div>
+					<div style="text-align: center; margin-top: 1.5rem;">
+						<a href="blog.html" class="btn btn-secondary" data-i18n="notes.view_all">All Research Notes →</a>
 					</div>
 				</section>
 			</section>
@@ -278,15 +341,15 @@
 
 		<div class="boxright">
 			<section class="adresse">
-				<h1>Contact</h1>
+				<h1 data-i18n="sidebar.contact">Contact</h1>
 				<p>📍 Barcelona, Spain</p>
 				<p>📧 <a href="mailto:juliendelaunay35000@gmail.com">juliendelaunay35000@gmail.com</a></p>
-				<p>🔗 <a href="https://www.linkedin.com/in/julien-delaunay-b64886144/">LinkedIn Profile</a></p>
-				<p>💻 <a href="https://github.com/j2launay">github.com/j2launay</a></p>
+				<p>🔗 <a href="https://www.linkedin.com/in/julien-delaunay-b64886144/" target="_blank" rel="noopener">LinkedIn Profile</a></p>
+				<p>💻 <a href="https://github.com/j2launay" target="_blank" rel="noopener">github.com/j2launay</a></p>
 			</section>
 
 			<section class="education">
-				<h1>Education</h1>
+				<h1 data-i18n="sidebar.education">Education</h1>
 				<div class="skill-group">
 					<strong>PhD Computer Science</strong>
 					<p>Inria Rennes - Rennes 1 University (2020 - 2023)</p>
@@ -303,24 +366,22 @@
 			</section>
 
 			<section id="supervision" class="education">
-				<h1>Supervision</h1>
+				<h1 data-i18n="sidebar.supervision">Supervision</h1>
 				<div class="skill-group">
 					<strong>2020</strong>
-					<p>Mentoring of Jacques Lacourt, a final year trainee at <a
-							href="https://www.centrale-marseille.fr/en">Centrale Marseille</a>.</p>
+					<p>Mentoring of Jacques Lacourt, a final year trainee at <a href="https://www.centrale-marseille.fr/en" target="_blank" rel="noopener">Centrale Marseille</a>.</p>
 				</div>
 			</section>
 
 			<section id="organisation" class="competences">
-				<h1>Organisation Member</h1>
+				<h1 data-i18n="sidebar.organisation">Organisation Member</h1>
 				<div class="skill-group">
-					<strong>2021 & 2022</strong>
+					<strong>2021 &amp; 2022</strong>
 					<p>Student volunteer for the BDA conference (Rennes, France).</p>
 				</div>
 				<div class="skill-group">
-					<strong>2021 & 2022</strong>
-					<p>Member of the Organisation committee of the PhD student day of the IRISA laboratory (Rennes,
-						France).</p>
+					<strong>2021 &amp; 2022</strong>
+					<p>Member of the Organisation committee of the PhD student day of the IRISA laboratory (Rennes, France).</p>
 				</div>
 				<div class="skill-group">
 					<strong>2021-2022</strong>
@@ -333,10 +394,10 @@
 			</section>
 
 			<section class="competences">
-				<h1>Skills</h1>
+				<h1 data-i18n="sidebar.skills">Skills</h1>
 				<div class="skill-group">
-					<strong>AI & Machine Learning</strong>
-					<p>XAI, NLP, LLMs, Scikit-learn, PyTorch</p>
+					<strong>AI &amp; Machine Learning</strong>
+					<p>XAI, NLP, LLMs, System-1 Models, Scikit-learn, PyTorch</p>
 				</div>
 				<div class="skill-group">
 					<strong>Development</strong>
@@ -345,49 +406,51 @@
 			</section>
 
 			<section class="languages">
-				<h1>Languages</h1>
-				<p><img src="images/france.png" alt="FR"> French (Native)</p>
-				<p><img src="images/england.png" alt="EN"> English (Fluent)</p>
-				<p><img src="images/spain.png" alt="ES"> Spanish (Professional)</p>
+				<h1 data-i18n="sidebar.languages">Languages</h1>
+				<p><img src="images/france.png" alt="FR"> <span data-i18n="lang.fr">French (Native)</span></p>
+				<p><img src="images/england.png" alt="EN"> <span data-i18n="lang.en">English (Fluent)</span></p>
+				<p><img src="images/spain.png" alt="ES"> <span data-i18n="lang.es">Spanish (Professional)</span></p>
 			</section>
 		</div>
 	</main>
 
-	<section class="container" style="margin-bottom: 4rem;">
+	<section id="contact" class="container" style="margin-bottom: 4rem;">
 		<div class="contact-box">
 			<div class="contact-header">
 				<span class="contact-icon">✉️</span>
-				<h1>Get In Touch</h1>
-				<p class="contact-subtitle">I'm always open to discussing new projects or research collaborations.</p>
+				<h1 data-i18n="contact.title">Get In Touch</h1>
+				<p class="contact-subtitle" data-i18n="contact.subtitle">I'm always open to discussing new projects or research collaborations.</p>
 			</div>
-			<form name="contact" method="POST" netlify data-netlify="true" class="modern-form">
+			<form name="contact" method="POST" netlify data-netlify="true" netlify-honeypot="bot-field" class="modern-form">
 				<input type="hidden" name="form-name" value="contact">
+				<p style="display: none;">
+					<label>Don’t fill this out if you're human: <input name="bot-field"></label>
+				</p>
 				<div class="form-grid">
 					<div class="form-group">
-						<label for="name">Name</label>
+						<label for="name" data-i18n="contact.name">Name</label>
 						<div class="input-wrapper">
 							<span class="input-icon">👤</span>
-							<input id="name" type="text" name="name" placeholder="Your Name" required>
+							<input id="name" type="text" name="name" data-i18n-placeholder="contact.name_ph" placeholder="Your Name" required>
 						</div>
 					</div>
 					<div class="form-group">
-						<label for="email">Email</label>
+						<label for="email" data-i18n="contact.email">Email</label>
 						<div class="input-wrapper">
 							<span class="input-icon">📧</span>
-							<input id="email" type="email" name="email" placeholder="Email Address" required>
+							<input id="email" type="email" name="email" data-i18n-placeholder="contact.email_ph" placeholder="Email Address" required>
 						</div>
 					</div>
 				</div>
 				<div class="form-group">
-					<label for="message">Message</label>
+					<label for="message" data-i18n="contact.message">Message</label>
 					<div class="input-wrapper">
 						<span class="input-icon textarea-icon">💬</span>
-						<textarea id="message" name="message" rows="5" placeholder="How can I help you?"
-							required></textarea>
+						<textarea id="message" name="message" rows="5" data-i18n-placeholder="contact.message_ph" placeholder="How can I help you?" required></textarea>
 					</div>
 				</div>
 				<button type="submit" class="btn-send">
-					Send Message <span class="btn-arrow">→</span>
+					<span data-i18n="contact.send">Send Message</span> <span class="btn-arrow">→</span>
 				</button>
 			</form>
 		</div>
@@ -395,12 +458,16 @@
 
 	<footer class="copy-llm-container">
 		<button id="copy-for-llm" aria-label="Copy website content for LLM context">
-			<span>📋</span> Copy for LLM
+			<span>📋</span> <span class="copy-llm-label" data-i18n="footer.copy_llm">Copy for LLM</span>
 		</button>
-		<p style="margin-top: 1.5rem; opacity: 0.6;">&copy; 2026 Julien Delaunay. Built with passion & AI.</p>
+		<p style="margin-top: 1.5rem; opacity: 0.6;" data-i18n="footer.copy">&copy; 2026 Julien Delaunay. Built with passion &amp; AI.</p>
 	</footer>
 
+	<script src="js/i18n.js"></script>
 	<script src="website.js"></script>
+	<script src="js/publications.js"></script>
+	<script src="js/blog.js"></script>
+	<script src="js/analytics.js"></script>
 </body>
 
 </html>

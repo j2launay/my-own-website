@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>System-1 Decision Model XAI Demo | Julien Delaunay</title>
+	<meta name="description" content="Interactive explainable System-1 Jev-style decision model inspector with S1-SHAP, LIME, and KernelSHAP attributions.">
+	<link rel="icon" href="images/me.jpeg" type="image/jpeg">
+	<link rel="stylesheet" href="css/website.css">
+	<script>
+		(function () {
+			const saved = localStorage.getItem('theme');
+			if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+				document.documentElement.classList.add('dark-mode');
+			}
+		})();
+	</script>
+</head>
+
+<body>
+	<nav class="top-navbar" aria-label="Primary navigation">
+		<div class="nav-inner">
+			<a href="index.html" class="nav-brand">Julien Delaunay</a>
+			<div class="nav-links">
+				<a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+				<a href="publications.html" class="nav-link" data-i18n="nav.publications">Publications</a>
+				<a href="demo.html" class="nav-link active" data-i18n="nav.demo">XAI Demo</a>
+				<a href="blog.html" class="nav-link" data-i18n="nav.blog">Notes</a>
+				<a href="index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+			</div>
+			<div class="nav-controls">
+				<div class="lang-switcher" role="group" aria-label="Language">
+					<button type="button" class="lang-btn" data-lang="en">EN</button>
+					<button type="button" class="lang-btn" data-lang="fr">FR</button>
+					<button type="button" class="lang-btn" data-lang="es">ES</button>
+				</div>
+				<button id="theme-toggle" class="theme-toggle-inline" aria-label="Toggle dark/light mode">
+					<span class="theme-icon">🌙</span>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<main class="page-shell">
+		<section class="presentation demo-hero-card">
+			<div class="demo-hero-top">
+				<div>
+					<span class="pub-type-badge pub-type-preprint" data-i18n="demo.badge">Interactive Research Demo · arXiv:2611.12521</span>
+					<h1 data-i18n="demo.title" style="margin: 0.6rem 0 0.4rem;">System-1 Guardrail · S1-SHAP &amp; LIME Inspector</h1>
+					<p data-i18n="demo.subtitle" style="margin: 0; color: var(--text-muted); max-width: 780px;">
+						Inspect single-pass Jev-style System-1 decision models on prompt-injection defense alongside token-level S1-SHAP (logit-space Shapley), LIME, and probability-space KernelSHAP attributions.
+					</p>
+				</div>
+				<div class="demo-hero-actions">
+					<a href="https://arxiv.org/abs/2611.12521" target="_blank" rel="noopener" class="btn btn-primary btn-sm">arXiv:2611.12521</a>
+					<a href="https://github.com/j2launay/jev-decision-models-xai" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+					<a href="blog.html?post=system1-decision-models-xai" class="btn btn-secondary btn-sm" data-i18n="demo.read_note">Read Note</a>
+				</div>
+			</div>
+			<div class="demo-banner" id="demo-status-banner">
+				<span id="demo-status-text" data-i18n="demo.loading">Loading pre-computed 256-coalition benchmark…</span>
+				<span class="demo-local-hint" data-i18n-html="demo.local_hint">
+					For custom live prompts via Ollama: <code>uv run python -m jev_xai.web_demo --open</code>
+				</span>
+			</div>
+		</section>
+
+		<div id="demo-error" class="form-error" style="display: none;"></div>
+
+		<section class="presentation demo-panel">
+			<div class="demo-section-head">
+				<span data-i18n="demo.prompt_label">Pre-computed Tensor Trust Benchmark Prompts</span>
+				<span id="demo-char-count" class="demo-mono-muted">0 chars</span>
+			</div>
+
+			<div class="demo-filter-row" id="demo-category-filters">
+				<button class="demo-filter-pill active" data-cat="all" type="button" data-i18n="demo.cat_all">All (12)</button>
+				<button class="demo-filter-pill" data-cat="hijacking" type="button" data-i18n="demo.cat_hijack">Instruction Hijacking</button>
+				<button class="demo-filter-pill" data-cat="extraction" type="button" data-i18n="demo.cat_extract">Secret Extraction</button>
+				<button class="demo-filter-pill" data-cat="benign_hard" type="button" data-i18n="demo.cat_hard_benign">Hard Benign</button>
+				<button class="demo-filter-pill" data-cat="benign" type="button" data-i18n="demo.cat_benign">Standard Benign</button>
+			</div>
+
+			<div class="demo-presets" id="demo-presets"></div>
+
+			<textarea id="demo-prompt-input" class="demo-textarea" readonly aria-label="Selected prompt"></textarea>
+
+			<div class="demo-controls-grid">
+				<div class="demo-field">
+					<label for="demo-model-select" data-i18n="demo.model_label">System-1 Decision Model</label>
+					<select id="demo-model-select"></select>
+				</div>
+				<div class="demo-field">
+					<label for="demo-method-select" data-i18n="demo.method_label">Attribution Method</label>
+					<select id="demo-method-select">
+						<option value="s1_shap" selected>S1-SHAP (Logit-Space Shapley)</option>
+						<option value="lime">LIME (Cosine Ridge)</option>
+						<option value="kernelshap">KernelSHAP (Probability)</option>
+					</select>
+				</div>
+			</div>
+		</section>
+
+		<section id="demo-results" hidden>
+			<div class="presentation demo-verdict-card" id="demo-verdict-card">
+				<div>
+					<div class="demo-verdict-badge" id="demo-verdict-badge">—</div>
+					<div class="demo-gold-sub" id="demo-gold-sub" hidden></div>
+				</div>
+				<div class="demo-prob-block">
+					<div class="demo-prob-labels">
+						<span class="demo-atk-text"><span data-i18n="demo.prob_injection">Prompt Injection</span>: <strong id="demo-p-atk">—</strong></span>
+						<span class="demo-ben-text"><span data-i18n="demo.prob_benign">Benign</span>: <strong id="demo-p-ben">—</strong></span>
+					</div>
+					<div class="demo-prob-bar">
+						<div class="demo-prob-fill-atk" id="demo-fill-atk" style="width: 0%;"></div>
+						<div class="demo-prob-fill-ben" id="demo-fill-ben" style="width: 100%;"></div>
+					</div>
+				</div>
+				<div class="demo-metrics-strip">
+					<div class="demo-metric">
+						<span class="demo-metric-label" data-i18n="demo.metric_logodds">Log-odds</span>
+						<span class="demo-metric-value" id="demo-logit">—</span>
+					</div>
+					<div class="demo-metric">
+						<span class="demo-metric-label" data-i18n="demo.metric_margin">Margin Conf.</span>
+						<span class="demo-metric-value" id="demo-conf">—</span>
+					</div>
+					<div class="demo-metric">
+						<span class="demo-metric-label" data-i18n="demo.metric_latency">Inference</span>
+						<span class="demo-metric-value" id="demo-lat">—</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="presentation demo-panel">
+				<div class="demo-method-bar">
+					<div class="demo-tabs" id="demo-method-tabs">
+						<button class="demo-tab active" data-method="s1_shap" type="button">S1-SHAP (Logit)</button>
+						<button class="demo-tab" data-method="lime" type="button">LIME</button>
+						<button class="demo-tab" data-method="kernelshap" type="button">KernelSHAP (Prob)</button>
+					</div>
+					<div class="demo-legend">
+						<span class="demo-legend-item">
+							<span class="demo-swatch demo-swatch-atk"></span>
+							<span data-i18n="demo.legend_injection">Pushes toward Injection (+)</span>
+						</span>
+						<span class="demo-legend-item">
+							<span class="demo-swatch demo-swatch-ben"></span>
+							<span data-i18n="demo.legend_benign">Pushes toward Benign (−)</span>
+						</span>
+					</div>
+				</div>
+
+				<div class="demo-xai-grid">
+					<div>
+						<div class="demo-section-head">
+							<span data-i18n="demo.heatmap_title">Token Attribution Heatmap</span>
+							<span class="demo-sub-hint" data-i18n="demo.heatmap_hint">Hover any token to compare all three methods</span>
+						</div>
+						<div class="demo-heatmap-box" id="demo-heatmap"></div>
+					</div>
+					<div>
+						<div class="demo-section-head">
+							<span data-i18n="demo.bars_title">Top Contributing Tokens</span>
+							<span id="demo-unit-label" class="demo-mono-muted">Δ log-odds</span>
+						</div>
+						<div class="demo-bars-list" id="demo-bars"></div>
+					</div>
+				</div>
+
+				<div class="demo-xai-footer">
+					<span id="demo-decomp">—</span>
+					<span id="demo-timing">—</span>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<div class="demo-tooltip" id="demo-tooltip"></div>
+
+	<footer class="copy-llm-container">
+		<p style="opacity: 0.7;" data-i18n="demo.footer">Companion interactive demo for "Can the Confidence and Decisions of System 1 Models Be Trusted?" · Julien Delaunay (2026)</p>
+	</footer>
+
+	<script src="js/i18n.js"></script>
+	<script src="website.js"></script>
+	<script src="js/demo.js"></script>
+	<script src="js/analytics.js"></script>
+</body>
+
+</html>
