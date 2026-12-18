@@ -47,6 +47,7 @@
 					</p>
 				</div>
 				<div id="stats-controls" class="stats-controls" hidden>
+					<button type="button" id="stats-ignore-toggle" class="btn btn-secondary btn-sm"></button>
 					<select id="stats-days" class="stats-select" aria-label="Date window">
 						<option value="7">Last 7 days</option>
 						<option value="30" selected>Last 30 days</option>
@@ -120,6 +121,7 @@
 	<script>
 		(function () {
 			const TOKEN_KEY = 'jd_stats_token';
+			const IGNORE_KEY = 'jd_ignore_analytics';
 			const loginCard = document.getElementById('stats-login-card');
 			const dashboard = document.getElementById('stats-dashboard');
 			const controls = document.getElementById('stats-controls');
@@ -127,6 +129,25 @@
 			const form = document.getElementById('stats-login-form');
 			const tokenInput = document.getElementById('stats-token-input');
 			const daysSelect = document.getElementById('stats-days');
+			const ignoreBtn = document.getElementById('stats-ignore-toggle');
+
+			function syncIgnoreButton() {
+				const ignored = localStorage.getItem(IGNORE_KEY) === '1';
+				ignoreBtn.textContent = ignored ? 'My visits: Ignored' : 'My visits: Tracked';
+				ignoreBtn.classList.toggle('pub-action-accent', ignored);
+			}
+
+			ignoreBtn.addEventListener('click', () => {
+				const ignored = localStorage.getItem(IGNORE_KEY) === '1';
+				if (ignored) {
+					localStorage.removeItem(IGNORE_KEY);
+					sessionStorage.setItem('jd_ignore_explicit_off', '1');
+				} else {
+					localStorage.setItem(IGNORE_KEY, '1');
+					sessionStorage.removeItem('jd_ignore_explicit_off');
+				}
+				syncIgnoreButton();
+			});
 
 			function escapeHtml(s) {
 				return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -244,6 +265,10 @@
 						return;
 					}
 					sessionStorage.setItem(TOKEN_KEY, token);
+					if (!sessionStorage.getItem('jd_ignore_explicit_off')) {
+						localStorage.setItem(IGNORE_KEY, '1');
+					}
+					syncIgnoreButton();
 					renderDashboard(data);
 				} catch (err) {
 					authErr.textContent = `Could not reach /api/stats: ${err.message}`;
